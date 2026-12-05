@@ -1,66 +1,62 @@
-import React from "react";
+import React, { useState } from "react";
+import { SectionHeading, BlueprintArrow } from "../components/BlueprintArrow";
+
+// Assembled only at runtime on user interaction to deter automated scrapers
+const EMAIL_PARTS = [121, 105, 103, 111, 110, 46, 107, 105, 109, 49];
+const DOMAIN_PARTS = [103, 109, 97, 105, 108, 46, 99, 111, 109];
+
+const getContactEmail = () =>
+  `${String.fromCharCode(...EMAIL_PARTS)}@${String.fromCharCode(...DOMAIN_PARTS)}`;
 
 const Contact = () => {
+  const [copied, setCopied] = useState(false);
+
   const onSubmit = (e) => {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const name = f.get("name"),
-      email = f.get("email"),
-      message = f.get("message");
-    const to = "yigon.kim1@gmail.com";
+    const name = f.get("name");
+    const email = f.get("email");
+    const message = f.get("message");
+    const to = getContactEmail();
     const subject = encodeURIComponent(`[Portfolio] Message from ${name}`);
     const body = encodeURIComponent(`From: ${name} <${email}>\n\n${message}`);
     window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
   };
 
+  const handleDirectEmail = async () => {
+    const address = getContactEmail();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(address);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2600);
+        return;
+      } catch {
+        // Fallback to mail client if clipboard is blocked
+      }
+    }
+    window.location.href = `mailto:${address}`;
+  };
+
   return (
     <section id="contact" className="section contact" aria-label="Contact">
-      {/* Title spans full width */}
-      <h2 className="contact__title">Contact</h2>
+      <SectionHeading className="contact__heading">Contact</SectionHeading>
 
       {/* Two columns directly under the title */}
       <div className="contact__inner">
-        {/* LEFT: info (vertically centered vs. form) */}
+        {/* LEFT: privacy-conscious direct links */}
         <div className="contact__intro">
+          <p className="contact__lead">
+            Open to conversations about buildings, aerospace, product design,
+            and thoughtful collaborations.
+          </p>
           <ul className="contact__list" aria-label="Direct contact">
-            <li>
-              <a href="tel:+14039780807" className="contact__link">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                >
-                  <path
-                    fill="currentColor"
-                    d="M6.62 10.79a15.52 15.52 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C11.85 21 3 12.15 3 1a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.19 2.45.56 3.57a1 1 0 0 1-.24 1.02l-2.2 2.2Z"
-                  />
-                </svg>
-                +1 (403) 978-0807
-              </a>
-            </li>
-            <li>
-              <a href="mailto:yigon.kim1@gmail.com" className="contact__link">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 24 24"
-                  width="18"
-                  height="18"
-                >
-                  <path
-                    fill="currentColor"
-                    d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 2-8 7L4 6h16Z"
-                  />
-                </svg>
-                yigon.kim1@gmail.com
-              </a>
-            </li>
             <li>
               <a
                 href="https://www.linkedin.com/in/kim-yigon/"
                 target="_blank"
-                rel="noreferrer"
-                className="contact__link"
+                rel="noopener noreferrer"
+                className="contact__link bp-link"
               >
                 <svg
                   aria-hidden="true"
@@ -73,8 +69,30 @@ const Contact = () => {
                     d="M6.94 8.5H4V20h2.94V8.5ZM5.47 7.16a1.71 1.71 0 1 0 0-3.42 1.71 1.71 0 0 0 0 3.42ZM20 20h-2.92v-5.57c0-1.33-.02-3.05-1.86-3.05-1.87 0-2.16 1.46-2.16 2.96V20H10.1V8.5h2.8v1.57h.04c.39-.73 1.36-1.5 2.8-1.5 2.99 0 3.55 1.97 3.55 4.53V20Z"
                   />
                 </svg>
-                LinkedIn
+                <span>Connect on LinkedIn</span>
+                <BlueprintArrow />
               </a>
+            </li>
+            <li>
+              <button
+                type="button"
+                className="contact__link contact__link--btn bp-link"
+                onClick={handleDirectEmail}
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 2-8 7L4 6h16Z"
+                  />
+                </svg>
+                <span>{copied ? "Email copied to clipboard" : "Copy email address"}</span>
+                <BlueprintArrow />
+              </button>
             </li>
           </ul>
         </div>

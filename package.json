@@ -1,5 +1,5 @@
 {
-  "homepage": "http://yigonk.github.io/",
+  "homepage": "https://yigonk.github.io/",
   "name": "yigonportfolioweb",
   "version": "0.1.0",
   "private": true,
@@ -18,7 +18,7 @@
     "start": "react-scripts start",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "build": "react-scripts build",
+    "build": "GENERATE_SOURCEMAP=false react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

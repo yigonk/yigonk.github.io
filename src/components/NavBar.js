@@ -1,26 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-const SECTIONS = ["about", "projects", "experience", "contact"];
+const SECTIONS = ["about", "skills", "projects", "experience", "contact"];
 
 const NavBar = () => {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
   const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
 
   const isPhoto = pathname.startsWith("/photo");
 
-  const getNavHeight = () => {
-    const v = getComputedStyle(document.documentElement)
-      .getPropertyValue("--navH")
-      .trim();
-    const n = parseInt(v.replace("px", ""), 10);
-    return Number.isFinite(n) ? n : 56;
-  };
-
-  // Glass state: black-transparent over hero, light glass after scroll
+  // Glass state: black-transparent over hero, light frosted glass after scroll
   useEffect(() => {
     const onScroll = () => {
       const onHome = pathname === "/";
@@ -36,78 +27,33 @@ const NavBar = () => {
   useEffect(() => {
     if (pathname !== "/") {
       setActive("");
-      return;
+      return undefined;
     }
-    const topOffset = getNavHeight() + 1;
+
+    const rawNavH = getComputedStyle(document.documentElement)
+      .getPropertyValue("--navH")
+      .trim();
+    const parsedNavH = parseInt(rawNavH.replace("px", ""), 10);
+    const topOffset = (Number.isFinite(parsedNavH) ? parsedNavH : 56) + 1;
+
+    if (typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) setActive(e.target.id);
         });
       },
-      { rootMargin: `-${topOffset}px 0px -80% 0px`, threshold: 0 },
+      { rootMargin: `-${topOffset}px 0px -75% 0px`, threshold: 0 },
     );
+
     const els = SECTIONS.map((id) => document.getElementById(id)).filter(
       Boolean,
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, [pathname]);
-
-  // Hide nav once hero is scrolled past
-  useEffect(() => {
-    if (pathname !== "/") {
-      setHidden(false);
-      return;
-    }
-
-    let cleanup = () => {};
-    let observer;
-
-    const attachToHero = (heroEl) => {
-      const updateHidden = () => {
-        const rect = heroEl.getBoundingClientRect();
-        const navHeight = getNavHeight();
-        setHidden(rect.bottom <= navHeight);
-      };
-
-      updateHidden();
-      window.addEventListener("scroll", updateHidden, { passive: true });
-      window.addEventListener("resize", updateHidden);
-
-      cleanup = () => {
-        window.removeEventListener("scroll", updateHidden);
-        window.removeEventListener("resize", updateHidden);
-      };
-    };
-
-    const tryAttach = () => {
-      const hero = document.getElementById("home");
-      if (!hero) {
-        return false;
-      }
-      attachToHero(hero);
-      return true;
-    };
-
-    if (!tryAttach()) {
-      observer = new MutationObserver(() => {
-        if (tryAttach()) {
-          observer.disconnect();
-        }
-      });
-      observer.observe(document.body, {
-        childList: true,
-        subtree: true,
-      });
-    }
-
-    return () => {
-      cleanup();
-      if (observer) {
-        observer.disconnect();
-      }
-    };
   }, [pathname]);
 
   const close = () => setMenuOpen(false);
@@ -126,7 +72,7 @@ const NavBar = () => {
     <header
       className={`nav ${solid ? "nav--glass" : "nav--clear"} ${
         isPhoto ? "nav--dark nav--compact nav--showToggle" : ""
-      }${hidden ? " nav--hidden" : ""}`}
+      }`}
     >
       <div className="nav__wrap">
         {/* Left: brand */}
@@ -137,12 +83,18 @@ const NavBar = () => {
         </div>
 
         {/* Center links (hidden on Photo via nav--compact) */}
-        <nav className="nav__center">
+        <nav className="nav__center" aria-label="Primary navigation">
           <a
             href="/#about"
             className={`nav__link${active === "about" ? " nav__link--active" : ""}`}
           >
             About
+          </a>
+          <a
+            href="/#skills"
+            className={`nav__link${active === "skills" ? " nav__link--active" : ""}`}
+          >
+            Skills
           </a>
           <a
             href="/#projects"
@@ -184,7 +136,7 @@ const NavBar = () => {
         </div>
       </div>
 
-      {/* Mobile/compact dropdown (kept white even in dark mode) */}
+      {/* Mobile/compact dropdown */}
       <div
         id="nav-menu"
         className={`nav__dropdown${menuOpen ? " nav__dropdown--open" : ""}`}
@@ -195,6 +147,12 @@ const NavBar = () => {
           className={`nav__dlink${active === "about" ? " nav__dlink--active" : ""}`}
         >
           About
+        </a>
+        <a
+          href="/#skills"
+          className={`nav__dlink${active === "skills" ? " nav__dlink--active" : ""}`}
+        >
+          Skills
         </a>
         <a
           href="/#projects"

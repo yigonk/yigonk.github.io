@@ -1,14 +1,56 @@
-:root {
+:root,
+:root[data-theme="winter"] {
+  /* Winter theme (original crisp icy-blue palette) */
   --bg: #f7fbff;
-  /* --bg: #fffff7;  // summer */
+  --surface: #ffffff;
+  --surface-soft: rgba(255, 255, 255, 0.94);
+  --surface-glass: rgba(255, 255, 255, 0.74);
+  --tag-bg: #f3f7fc;
   --primary: #dceeff;
   --accent: #688fe5;
+  --accent-rgb: 104, 143, 229;
+  --accent-highlight: #688fe5;
+  --accent-soft: rgba(104, 143, 229, 0.14);
   --ink: #0f172a;
+  --ink-rgb: 15, 23, 42;
   --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --card-fallback-start: #e8eefc;
+  --card-fallback-end: #dceeff;
+  --hero-grad-from: #8caff9;
+  --hero-grad-mid: #c4dffc;
+  --hero-grad-to: #ffffff;
   --max: 1200px;
   --radius: 16px;
   --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   --navH: 50px;
+}
+
+:root[data-theme="summer"] {
+  /* Summer theme: Warm Sand + 2027 Pantone Color of the Year (PANTONE 14-4812 Aqua Splash #85CED1) */
+  --bg: #faf5eb;
+  --surface: #fffdf9;
+  --surface-soft: rgba(255, 253, 249, 0.95);
+  --surface-glass: rgba(250, 245, 235, 0.8);
+  --tag-bg: #f1e8d8;
+  --primary: #ede2ce;
+  --pantone-2027: #85ced1;
+  --accent: #2b868c;
+  --accent-rgb: 43, 134, 140;
+  --accent-highlight: #85ced1;
+  --accent-soft: rgba(133, 206, 209, 0.28);
+  --ink: #1c282e;
+  --ink-rgb: 28, 40, 46;
+  --muted: #5a6c74;
+  --border: rgba(28, 40, 46, 0.09);
+  --border-strong: rgba(28, 40, 46, 0.16);
+  --card-fallback-start: #ede2ce;
+  --card-fallback-end: #85ced1;
+  --hero-grad-from: #6fc4c8;
+  --hero-grad-mid: #85ced1;
+  --hero-grad-to: #fff8eb;
+  --shadow: 0 10px 26px rgba(45, 36, 22, 0.08);
 }
 
 *,
@@ -41,6 +83,9 @@ body {
   color: var(--ink);
   background: var(--bg);
   line-height: 1.6;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 a {

@@ -95,7 +95,12 @@ const ProjectModal = ({ item, onClose }) => {
                 {item.images.map((src, i) => {
                   return (
                     <figure key={i} className="g">
-                      <img src={src} alt={`${item.title} img ${i + 1}`} />
+                      <img
+                        src={src}
+                        alt={`${item.title} img ${i + 1}`}
+                        loading="lazy"
+                        decoding="async"
+                      />
                     </figure>
                   );
                 })}
