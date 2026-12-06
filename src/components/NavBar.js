@@ -11,16 +11,25 @@ const GalleryIcon = ({ size = 24 }) => (
     width={size}
     height={size}
     fill="none"
-    stroke="currentColor"
-    strokeWidth="1.45"
-    strokeLinecap="round"
-    strokeLinejoin="round"
     aria-hidden="true"
   >
-    <rect x="3" y="3" width="18" height="18" rx="2.4" />
-    <circle cx="15.2" cy="8.4" r="2.2" />
-    <path d="M3 16.4L8.6 10.8C9 10.4 9.6 10.4 10 10.8L14 14.8" />
-    <path d="M9.6 21L15.6 14.8C16 14.4 16.6 14.4 17 14.8L21 18.8" />
+    <rect
+      x="3"
+      y="3"
+      width="18"
+      height="18"
+      rx="5.2"
+      stroke="currentColor"
+      strokeWidth="1.55"
+    />
+    <circle
+      cx="12"
+      cy="12"
+      r="4.2"
+      stroke="currentColor"
+      strokeWidth="1.55"
+    />
+    <circle cx="17.3" cy="6.8" r="1.05" fill="currentColor" />
   </svg>
 );
 
