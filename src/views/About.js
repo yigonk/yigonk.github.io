@@ -49,9 +49,7 @@ const About = () => {
             loading="lazy"
             decoding="async"
           />
-          <figcaption className="about__cap">
-            British Columbia, Canada
-          </figcaption>
+          <figcaption className="about__cap">Kelowna, Canada</figcaption>
         </figure>
       </div>
     </section>

@@ -1,3 +1,7 @@
+import crcCover from "../assets/images/projects/calgary_radiopharmaceutical_centre/crc_01.jpg";
+import crcImg02 from "../assets/images/projects/calgary_radiopharmaceutical_centre/crc_02.jpg";
+import crcImg03 from "../assets/images/projects/calgary_radiopharmaceutical_centre/crc_03.jpg";
+import revitDynamoCover from "../assets/images/projects/revit_dynamo_tool/revit_dynamo_cover.svg";
 import scramjetCover from "../assets/images/projects/scramjet_cfd/scramjet_cfd_01.png";
 import scramjetImg02 from "../assets/images/projects/scramjet_cfd/scramjet_cfd_02.png";
 import scramjetImg03 from "../assets/images/projects/scramjet_cfd/scramjet_cfd_03.png";
@@ -69,11 +73,63 @@ import iesveImg05 from "../assets/images/projects/iesve_manual/iesve_manual_05.p
 
 export const PROJECTS = [
   // ────────────────────────────────────────────────
+  // 0a. Calgary Radiopharmaceutical Centre (Stantec — Public Info)
+  // ────────────────────────────────────────────────
+  {
+    id: "calgary_radiopharmaceutical_centre",
+    title: "Calgary Radiopharmaceutical Centre",
+    pillars: ["buildings"],
+    cover: crcCover,
+    keywords: [
+      "healthcare infrastructure",
+      "mechanical building systems",
+      "HVAC",
+      "multi-disciplinary design"
+    ],
+    date: "2024–Present",
+    location: "Calgary, AB",
+    affiliate: "Stantec",
+    link: {
+      label: "Official Government of Alberta project page",
+      href: "https://www.alberta.ca/calgary-radiopharmaceutical-centre"
+    },
+    description: [
+      "The Calgary Radiopharmaceutical Centre (CRC) is a major public healthcare infrastructure project led by Alberta Infrastructure and Alberta Health Services on the Foothills Medical Centre campus. Designed as Calgary's first cyclotron-based radiopharmacy and manufacturing facility, it will expand PET and SPECT diagnostic imaging capacity for cancer, cardiac, and neurological care across southern Alberta.",
+      "As part of the buildings engineering team at Stantec, I contributed to the mechanical design of the facility. (All project details and architectural renderings shown here are publicly available through the Government of Alberta.)"
+    ],
+    images: [crcImg02, crcImg03]
+  },
+
+  // ────────────────────────────────────────────────
+  // 0b. Revit / Dynamo / Python Automated Calculation Tool (Placeholder)
+  // ────────────────────────────────────────────────
+  {
+    id: "revit_dynamo_tool",
+    title: "Revit / Dynamo Automated Calculation Tool",
+    pillars: ["buildings", "entrepreneurship"],
+    cover: revitDynamoCover,
+    keywords: [
+      "Revit",
+      "Dynamo",
+      "Python",
+      "BIM automation",
+      "workflow optimization"
+    ],
+    date: "2026",
+    location: "Calgary, AB",
+    affiliate: "Stantec",
+    description: [
+      "I developed an automated engineering calculation tool built directly inside Revit using Dynamo with embedded Python scripting. Connecting Revit model parameters to Python-based calculation logic streamlined repetitive engineering checks and introduced a new automation capability to the team.",
+      "Beyond the immediate workflow speedup, establishing this Revit–Dynamo–Python pipeline opened the door for the team to build and scale further custom automation tools. (Placeholder — full write-up and visuals coming soon.)"
+    ]
+  },
+
+  // ────────────────────────────────────────────────
   // 1. Scramjet CFD (Latest)
   // ────────────────────────────────────────────────
   {
     id: "scramjet_cfd",
-    pillars: ["planes"],
+    pillars: ["planes", "product"],
     title: "Scramjet CFD",
     cover: scramjetCover,
     keywords: [
@@ -109,7 +165,7 @@ export const PROJECTS = [
   // ────────────────────────────────────────────────
   {
     id: "fea",
-    pillars: ["product"],
+    pillars: ["product", "planes"],
     title: "PCB Thermal FEA",
     cover: feaCover,
     keywords: [
@@ -173,7 +229,7 @@ export const PROJECTS = [
   // ────────────────────────────────────────────────
   {
     id: "portfolio_website",
-    pillars: ["entrepreneurship", "product"],
+    pillars: ["product"],
     title: "Portfolio Website",
     cover: portfolioCover,
     keywords: [
@@ -303,7 +359,7 @@ export const PROJECTS = [
   // ────────────────────────────────────────────────
   {
     id: "uav",
-    pillars: ["planes"],
+    pillars: ["planes", "product"],
     title: "UAV Design & Manufacturing",
     cover: uavCover,
     keywords: [

@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
+import { BlueprintArrow } from "./BlueprintArrow";
 
 const ProjectModal = ({ item, onClose }) => {
   // keep hooks unconditional; guard logic inside
@@ -87,6 +88,20 @@ const ProjectModal = ({ item, onClose }) => {
               ))
             ) : (
               <p className="modal__desc">{item.description || "More details coming soon."}</p>
+            )}
+
+            {item.link && (
+              <p className="modal__linkWrap">
+                <a
+                  href={item.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bp-link"
+                >
+                  <span>{item.link.label}</span>
+                  <BlueprintArrow />
+                </a>
+              </p>
             )}
 
             {/* additional images */}

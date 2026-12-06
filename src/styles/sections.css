@@ -701,6 +701,10 @@
   margin-bottom: 0;
 }
 
+.modal__linkWrap {
+  margin: 12px 0 4px;
+}
+
 .modal__gallery {
   display: grid;
   gap: 10px;
