@@ -10,11 +10,10 @@ const About = () => {
           <SectionHeading className="about__heading">About Me</SectionHeading>
 
           <p className="about__p">
-            I was born and raised in South Korea{" "}
-            <span aria-hidden="true">🇰🇷</span> before moving to Calgary, Canada{" "}
-            <span aria-hidden="true">🇨🇦</span>. I completed my
-            Bachelor’s degree in Mechanical Engineering with an Aerospace Minor
-            at the University of Calgary in 2026. I am currently developing my
+            I’m a Korean-Canadian <span aria-hidden="true">🇰🇷🇨🇦</span>{" "}
+            Mechanical Engineer-In-Training (EIT) based in Calgary, Alberta. I
+            hold a Bachelor’s degree in Mechanical Engineering with an Aerospace
+            Minor from the University of Calgary and am currently developing my
             expertise in the buildings industry with Stantec.
           </p>
 
