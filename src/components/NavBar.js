@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import brandLogo from "../assets/images/brand-logo.png";
 
 const SECTIONS = ["about", "projects", "experience", "contact"];
 
@@ -83,11 +84,11 @@ const NavBar = () => {
             className="nav__brandLink"
           >
             <img
-              src={`${process.env.PUBLIC_URL}/logo192.png`}
+              src={brandLogo}
               alt=""
               className="nav__logo"
-              width="30"
-              height="30"
+              width="34"
+              height="34"
               aria-hidden="true"
             />
             <span className="nav__brandText">
