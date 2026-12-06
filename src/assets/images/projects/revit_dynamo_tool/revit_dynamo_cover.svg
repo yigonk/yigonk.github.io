@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Revit to Dynamo to Python automated calculation workflow diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132238" />
+      <stop offset="55%" stop-color="#1b3352" />
+      <stop offset="100%" stop-color="#1e4459" />
+    </linearGradient>
+    <pattern id="minorGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#85ced1" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+    <pattern id="majorGrid" width="150" height="150" patternUnits="userSpaceOnUse">
+      <rect width="150" height="150" fill="url(#minorGrid)" />
+      <path d="M 150 0 L 0 0 0 150" fill="none" stroke="#85ced1" stroke-opacity="0.16" stroke-width="1.2" />
+    </pattern>
+  </defs>
+
+  <!-- Background & drafting grid -->
+  <rect width="1200" height="675" fill="url(#bgGrad)" />
+  <rect width="1200" height="675" fill="url(#majorGrid)" />
+
+  <!-- Outer blueprint frame & corner registration ticks -->
+  <rect x="34" y="34" width="1132" height="607" fill="none" stroke="#c4dffc" stroke-opacity="0.28" stroke-width="1.2" />
+  <g stroke="#85ced1" stroke-opacity="0.7" stroke-width="1.5">
+    <path d="M 34 54 L 34 34 L 54 34" fill="none" />
+    <path d="M 1146 34 L 1166 34 L 1166 54" fill="none" />
+    <path d="M 34 621 L 34 641 L 54 641" fill="none" />
+    <path d="M 1146 641 L 1166 641 L 1166 621" fill="none" />
+  </g>
+
+  <!-- Top drafting dimension line -->
+  <g stroke="#85ced1" fill="#85ced1" opacity="0.65">
+    <line x1="90" y1="88" x2="90" y2="108" stroke-width="1.2" />
+    <line x1="1110" y1="88" x2="1110" y2="108" stroke-width="1.2" />
+    <line x1="90" y1="98" x2="435" y2="98" stroke-width="1.1" />
+    <line x1="765" y1="98" x2="1110" y2="98" stroke-width="1.1" />
+    <polygon points="91,98 109,94 109,102" />
+    <polygon points="1109,98 1091,94 1091,102" />
+  </g>
+  <text x="600" y="103" text-anchor="middle" fill="#dceeff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" letter-spacing="2.4" opacity="0.9">
+    AUTOMATED BIM WORKFLOW · PLACEHOLDER
+  </text>
+
+  <!-- Node 1: Revit -->
+  <g transform="translate(96, 250)">
+    <rect width="208" height="128" rx="12" fill="#0e1b2d" fill-opacity="0.78" stroke="#8caff9" stroke-opacity="0.7" stroke-width="1.4" />
+    <rect width="208" height="32" rx="12" fill="#688fe5" fill-opacity="0.22" />
+    <text x="20" y="21" fill="#c4dffc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4">01 / INPUT</text>
+    <text x="20" y="74" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">Revit</text>
+    <text x="20" y="102" fill="#b7cae6" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">Mechanical Parameters</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 (ASME 3:1) -->
+  <g stroke="#85ced1" fill="#85ced1">
+    <line x1="304" y1="314" x2="368" y2="314" stroke-width="1.6" />
+    <polygon points="384,314 364,309 364,319" />
+  </g>
+
+  <!-- Node 2: Dynamo -->
+  <g transform="translate(384, 250)">
+    <rect width="208" height="128" rx="12" fill="#0e1b2d" fill-opacity="0.78" stroke="#85ced1" stroke-opacity="0.85" stroke-width="1.5" />
+    <rect width="208" height="32" rx="12" fill="#85ced1" fill-opacity="0.2" />
+    <text x="20" y="21" fill="#85ced1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4">02 / BRIDGE</text>
+    <text x="20" y="74" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">Dynamo</text>
+    <text x="20" y="102" fill="#b7cae6" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">Visual Node Pipeline</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 (ASME 3:1) -->
+  <g stroke="#85ced1" fill="#85ced1">
+    <line x1="592" y1="314" x2="656" y2="314" stroke-width="1.6" />
+    <polygon points="672,314 652,309 652,319" />
+  </g>
+
+  <!-- Node 3: Python -->
+  <g transform="translate(672, 250)">
+    <rect width="208" height="128" rx="12" fill="#0e1b2d" fill-opacity="0.78" stroke="#85ced1" stroke-opacity="0.85" stroke-width="1.5" />
+    <rect width="208" height="32" rx="12" fill="#85ced1" fill-opacity="0.2" />
+    <text x="20" y="21" fill="#85ced1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4">03 / ENGINE</text>
+    <text x="20" y="74" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700">Python</text>
+    <text x="20" y="102" fill="#b7cae6" font-family="system-ui, -apple-system, sans-serif" font-size="13.5">Automated Calculations</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 (ASME 3:1) -->
+  <g stroke="#85ced1" fill="#85ced1">
+    <line x1="880" y1="314" x2="938" y2="314" stroke-width="1.6" />
+    <polygon points="954,314 934,309 934,319" />
+  </g>
+
+  <!-- Node 4: Output -->
+  <g transform="translate(954, 250)">
+    <rect width="150" height="128" rx="12" fill="#0e1b2d" fill-opacity="0.78" stroke="#c4dffc" stroke-opacity="0.65" stroke-width="1.4" />
+    <rect width="150" height="32" rx="12" fill="#688fe5" fill-opacity="0.22" />
+    <text x="18" y="21" fill="#c4dffc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="1.4">04 / TEAM</text>
+    <text x="18" y="74" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">Output</text>
+    <text x="18" y="102" fill="#b7cae6" font-family="system-ui, -apple-system, sans-serif" font-size="13">Reusable Tools</text>
+  </g>
+
+  <!-- Bottom technical footer label -->
+  <text x="90" y="592" fill="#c4dffc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" letter-spacing="1.2" opacity="0.65">
+    REVIT · DYNAMO · PYTHON INTEGRATION
+  </text>
+  <text x="1110" y="592" text-anchor="end" fill="#85ced1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" letter-spacing="1.2" opacity="0.75">
+    FULL CASE STUDY COMING SOON
+  </text>
+</svg>

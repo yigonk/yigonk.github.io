@@ -1,19 +1,19 @@
 import React from "react";
 import aboutImg from "../assets/images/about.jpg";
+import { SectionHeading } from "../components/BlueprintArrow";
 
 const About = () => {
   return (
     <section id="about" className="section about">
       <div className="about__wrap">
         <div className="about__text">
-          <h2 className="about__title">About Me</h2>
+          <SectionHeading className="about__heading">About Me</SectionHeading>
 
           <p className="about__p">
-            I was born and raised in South Korea{" "}
-            <span aria-hidden="true">🇰🇷</span> before moving to Calgary, Canada{" "}
-            <span aria-hidden="true">🇨🇦</span> in 2015. I completed my
-            Bachelor’s degree in Mechanical Engineering with an Aerospace Minor
-            at the University of Calgary in 2026. I am currently developing my
+            I’m a Korean-Canadian <span aria-hidden="true">🇰🇷🇨🇦</span>{" "}
+            Mechanical Engineer-In-Training (EIT) based in Calgary, Alberta. I
+            hold a Bachelor’s degree in Mechanical Engineering with an Aerospace
+            Minor from the University of Calgary and am currently developing my
             expertise in the buildings industry with Stantec.
           </p>
 
@@ -45,8 +45,10 @@ const About = () => {
             className="about__img about__img--sq"
             src={aboutImg}
             alt="Yigon Kim"
+            loading="lazy"
+            decoding="async"
           />
-          <figcaption className="about__cap">Winery in Kelowna, BC</figcaption>
+          <figcaption className="about__cap">Kelowna, Canada</figcaption>
         </figure>
       </div>
     </section>

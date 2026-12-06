@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0b141f;
+  background: #0e0e10;
   z-index: 999;
   opacity: 1;
   transition: opacity 160ms ease;

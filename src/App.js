@@ -1,4 +1,6 @@
 import React, {
+  Suspense,
+  lazy,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -10,8 +12,10 @@ import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import ScrollToHash from "./components/ScrollToHash";
 import Home from "./views/Home";
-import Photo from "./views/Photo";
 import PageLoader from "./components/PageLoader";
+import { applySeasonTheme } from "./config/seasonTheme";
+
+const Photo = lazy(() => import("./views/Photo"));
 
 const EXIT_DURATION = 240;
 const ENTER_DURATION = 400;
@@ -24,6 +28,10 @@ const App = () => {
   const [stage, setStage] = useState("boot");
   const [loaderState, setLoaderState] = useState("visible");
   const exitingDarkRef = useRef(false);
+
+  useLayoutEffect(() => {
+    applySeasonTheme();
+  }, [location.search]);
 
   useEffect(() => {
     if (stage === "exiting") {
@@ -139,11 +147,13 @@ const App = () => {
         <div
           className={`page-shell__content page-shell__content--${contentStage}`}
         >
-          <Routes location={displayLocation}>
-            <Route path="/" element={<Home />} />
-            <Route path="/photo" element={<Photo />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
+          <Suspense fallback={null}>
+            <Routes location={displayLocation}>
+              <Route path="/" element={<Home />} />
+              <Route path="/photo" element={<Photo />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </Suspense>
         </div>
       </main>
       {showLoader && <PageLoader state={loaderState} />}

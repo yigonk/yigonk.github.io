@@ -1,65 +1,326 @@
+/* =============================================
+   Gallery (/photo) — Heavy matte near-black masonry wall
+   Inspired by Britt Martin Photography layout & rollover
+   ============================================= */
+
 .photo {
   position: relative;
   min-height: calc(100vh - var(--navH));
-  padding-top: var(--navH);
-  overflow: hidden;
+  padding-top: calc(var(--navH) + 22px);
+  padding-bottom: 72px;
 }
 
-.photo__veil {
+.photo__wall {
+  width: min(1440px, calc(100vw - 32px));
+  margin-left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo--ready .photo__wall {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Natural-aspect-ratio Masonry Columns (ordered left-to-right, latest -> oldest) */
+.photo__masonry {
+  display: grid;
+  grid-template-columns: repeat(var(--galleryCols, 3), minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.photo__col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .photo__masonry,
+  .photo__col {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .photo {
+    padding-top: calc(var(--navH) + 14px);
+    padding-bottom: 48px;
+  }
+
+  .photo__wall {
+    width: calc(100vw - 24px);
+  }
+}
+
+.photo-tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: #161619;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.photo-tile__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1);
+  transition: transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.photo-tile:hover .photo-tile__img,
+.photo-tile:focus-visible .photo-tile__img {
+  transform: scale(1.024);
+}
+
+/* Subtle multi-photo carousel badge */
+.photo-tile__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(243, 243, 241, 0.85);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
+  opacity: 0.78;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.photo-tile:hover .photo-tile__badge {
+  opacity: 1;
+}
+
+/* Britt Martin-inspired centered dark fade rollover */
+.photo-tile__overlay {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(78, 116, 166, 0.4), transparent 60%),
-    radial-gradient(circle at 80% 30%, rgba(27, 44, 63, 0.55), transparent 65%),
-    linear-gradient(180deg, rgba(10, 16, 24, 0.9), rgba(10, 16, 24, 0.6));
-  opacity: 1;
-  transform: scale(1.05);
-  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.photo__content {
-  position: relative;
   z-index: 1;
-  padding-top: 120px;
-  padding-bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px 20px;
+  background: rgba(8, 8, 10, 0.58);
   opacity: 0;
-  transform: translateY(36px);
-  transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 260ms ease;
+  pointer-events: none;
 }
 
-.photo--ready .photo__veil {
-  opacity: 0;
-  transform: scale(1);
-}
-
-.photo--ready .photo__content {
+.photo-tile:hover .photo-tile__overlay,
+.photo-tile:focus-visible .photo-tile__overlay {
   opacity: 1;
-  transform: translateY(0);
 }
 
-.photo .section {
-  padding-top: 0;
+.photo-tile__caption {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #f5f5f3;
+  max-width: 30ch;
 }
 
-.photo h2 {
-  font-size: clamp(48px, 6vw, 68px);
-  margin-bottom: 24px;
+.photo-tile__location {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(243, 243, 241, 0.68);
 }
 
-.photo p {
-  max-width: 60ch;
-  font-size: clamp(18px, 2.4vw, 20px);
-  line-height: 1.6;
-  color: rgba(230, 238, 252, 0.92);
+/* =============================================
+   Full-screen Heavy Dark Lightbox
+   ============================================= */
+.glightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 64px;
+  background: rgba(9, 9, 11, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: glightbox-fade 180ms ease-out;
+}
+
+@keyframes glightbox-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.glightbox__stage {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(1240px, 86vw);
+  max-height: 90vh;
+}
+
+.glightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  user-select: none;
+}
+
+.glightbox__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.glightbox__dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(243, 243, 241, 0.28);
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.glightbox__dot.is-active {
+  background: #f3f3f1;
+  transform: scale(1.2);
+}
+
+.glightbox__meta {
+  margin-top: 14px;
+  text-align: center;
+  max-width: 56ch;
+}
+
+.glightbox__caption {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 500;
+  color: #f3f3f1;
+  letter-spacing: -0.01em;
+}
+
+.glightbox__location {
+  margin-top: 3px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: #98989f;
+}
+
+.glightbox__close,
+.glightbox__nav {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(243, 243, 241, 0.72);
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glightbox__close:hover,
+.glightbox__nav:hover,
+.glightbox__close:focus-visible,
+.glightbox__nav:focus-visible {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.glightbox__close {
+  top: 16px;
+  right: 18px;
+}
+
+.glightbox__nav--prev {
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.glightbox__nav--next {
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 @media (max-width: 720px) {
-  .photo__content {
-    padding-top: 80px;
-    padding-bottom: 80px;
+  .glightbox {
+    padding: 24px 14px;
+  }
+
+  .glightbox__stage {
+    max-width: 94vw;
+  }
+
+  .glightbox__img {
+    max-height: 72vh;
+  }
+
+  .glightbox__nav {
+    width: 38px;
+    height: 38px;
+    background: rgba(14, 14, 16, 0.55);
+  }
+
+  .glightbox__nav--prev {
+    left: 8px;
+  }
+
+  .glightbox__nav--next {
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo__wall,
+  .photo-tile__img,
+  .photo-tile__overlay,
+  .glightbox {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

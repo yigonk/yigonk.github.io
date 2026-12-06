@@ -10,6 +10,8 @@ const Hero = () => {
     if (!el) {
       return;
     }
+    const factor =
+      parseFloat(getComputedStyle(el).getPropertyValue("--pFactor")) || 0.22;
     let ticking = false;
     const onScroll = () => {
       if (ticking) {
@@ -22,9 +24,7 @@ const Hero = () => {
         const maxScroll = Math.max(r.height - vh, 0);
         const scrolled = Math.min(Math.max(-r.top, 0), maxScroll);
 
-        const css = getComputedStyle(el);
-        const f = parseFloat(css.getPropertyValue("--pFactor")) || 0.3;
-        el.style.setProperty("--pY", `${scrolled * f}px`);
+        el.style.setProperty("--pY", `${scrolled * factor}px`);
         ticking = false;
       });
     };

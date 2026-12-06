@@ -1,26 +1,47 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import brandLogo from "../assets/images/brand-logo.png";
 
 const SECTIONS = ["about", "projects", "experience", "contact"];
+
+const GalleryIcon = ({ size = 24 }) => (
+  <svg
+    className="nav__icon"
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect
+      x="3"
+      y="3"
+      width="18"
+      height="18"
+      rx="5.2"
+      stroke="currentColor"
+      strokeWidth="1.55"
+    />
+    <circle
+      cx="12"
+      cy="12"
+      r="4.2"
+      stroke="currentColor"
+      strokeWidth="1.55"
+    />
+    <circle cx="17.3" cy="6.8" r="1.05" fill="currentColor" />
+  </svg>
+);
 
 const NavBar = () => {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("");
   const [solid, setSolid] = useState(false);
-  const [hidden, setHidden] = useState(false);
 
   const isPhoto = pathname.startsWith("/photo");
 
-  const getNavHeight = () => {
-    const v = getComputedStyle(document.documentElement)
-      .getPropertyValue("--navH")
-      .trim();
-    const n = parseInt(v.replace("px", ""), 10);
-    return Number.isFinite(n) ? n : 56;
-  };
-
-  // Glass state: black-transparent over hero, light glass after scroll
+  // Glass state: black-transparent over hero, light frosted glass after scroll
   useEffect(() => {
     const onScroll = () => {
       const onHome = pathname === "/";
@@ -36,78 +57,33 @@ const NavBar = () => {
   useEffect(() => {
     if (pathname !== "/") {
       setActive("");
-      return;
+      return undefined;
     }
-    const topOffset = getNavHeight() + 1;
+
+    const rawNavH = getComputedStyle(document.documentElement)
+      .getPropertyValue("--navH")
+      .trim();
+    const parsedNavH = parseInt(rawNavH.replace("px", ""), 10);
+    const topOffset = (Number.isFinite(parsedNavH) ? parsedNavH : 56) + 1;
+
+    if (typeof IntersectionObserver === "undefined") {
+      return undefined;
+    }
+
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
           if (e.isIntersecting) setActive(e.target.id);
         });
       },
-      { rootMargin: `-${topOffset}px 0px -80% 0px`, threshold: 0 },
+      { rootMargin: `-${topOffset}px 0px -75% 0px`, threshold: 0 },
     );
+
     const els = SECTIONS.map((id) => document.getElementById(id)).filter(
       Boolean,
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, [pathname]);
-
-  // Hide nav once hero is scrolled past
-  useEffect(() => {
-    if (pathname !== "/") {
-      setHidden(false);
-      return;
-    }
-
-    let cleanup = () => {};
-    let observer;
-
-    const attachToHero = (heroEl) => {
-      const updateHidden = () => {
-        const rect = heroEl.getBoundingClientRect();
-        const navHeight = getNavHeight();
-        setHidden(rect.bottom <= navHeight);
-      };
-
-      updateHidden();
-      window.addEventListener("scroll", updateHidden, { passive: true });
-      window.addEventListener("resize", updateHidden);
-
-      cleanup = () => {
-        window.removeEventListener("scroll", updateHidden);
-        window.removeEventListener("resize", updateHidden);
-      };
-    };
-
-    const tryAttach = () => {
-      const hero = document.getElementById("home");
-      if (!hero) {
-        return false;
-      }
-      attachToHero(hero);
-      return true;
-    };
-
-    if (!tryAttach()) {
-      observer = new MutationObserver(() => {
-        if (tryAttach()) {
-          observer.disconnect();
-        }
-      });
-      observer.observe(document.body, {
-        childList: true,
-        subtree: true,
-      });
-    }
-
-    return () => {
-      cleanup();
-      if (observer) {
-        observer.disconnect();
-      }
-    };
   }, [pathname]);
 
   const close = () => setMenuOpen(false);
@@ -126,18 +102,30 @@ const NavBar = () => {
     <header
       className={`nav ${solid ? "nav--glass" : "nav--clear"} ${
         isPhoto ? "nav--dark nav--compact nav--showToggle" : ""
-      }${hidden ? " nav--hidden" : ""}`}
+      }`}
     >
       <div className="nav__wrap">
         {/* Left: brand */}
         <div className="nav__brand">
-          <Link to={{ pathname: "/", hash: "#home" }} onClick={handleBrandClick}>
-            Yigon Kim
+          <Link
+            to={{ pathname: "/", hash: "#home" }}
+            onClick={handleBrandClick}
+            className="nav__brandLink"
+            aria-label="Yigon Kim — Home"
+          >
+            <img
+              src={brandLogo}
+              alt=""
+              className="nav__logo"
+              width="36"
+              height="36"
+              aria-hidden="true"
+            />
           </Link>
         </div>
 
         {/* Center links (hidden on Photo via nav--compact) */}
-        <nav className="nav__center">
+        <nav className="nav__center" aria-label="Primary navigation">
           <a
             href="/#about"
             className={`nav__link${active === "about" ? " nav__link--active" : ""}`}
@@ -164,18 +152,23 @@ const NavBar = () => {
           </a>
         </nav>
 
-        {/* Right: Photo link (hidden on Photo via nav--compact) + hamburger */}
+        {/* Right: Gallery icon (desktop icon-only, hidden on Gallery via nav--compact) + hamburger */}
         <div className="nav__right">
-          <Link to="/photo" className="nav__link nav__photo">
-            Photo
+          <Link
+            to="/photo"
+            className="nav__link nav__photo"
+            aria-label="Gallery"
+            title="Gallery"
+          >
+            <GalleryIcon size={24} />
           </Link>
 
           <button
             type="button"
-            className="nav__toggle"
+            className={`nav__toggle${menuOpen ? " nav__toggle--open" : ""}`}
             aria-expanded={menuOpen}
             aria-controls="nav-menu"
-            aria-label="Open menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((v) => !v)}
           >
             <span />
@@ -184,7 +177,7 @@ const NavBar = () => {
         </div>
       </div>
 
-      {/* Mobile/compact dropdown (kept white even in dark mode) */}
+      {/* Mobile/compact dropdown */}
       <div
         id="nav-menu"
         className={`nav__dropdown${menuOpen ? " nav__dropdown--open" : ""}`}
@@ -215,7 +208,7 @@ const NavBar = () => {
           Contact
         </a>
         <Link to="/photo" className="nav__dlink">
-          Photo
+          Gallery
         </Link>
       </div>
     </header>
