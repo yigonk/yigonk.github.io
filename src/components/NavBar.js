@@ -4,29 +4,23 @@ import brandLogo from "../assets/images/brand-logo.png";
 
 const SECTIONS = ["about", "projects", "experience", "contact"];
 
-const GalleryIcon = ({ size = 22 }) => (
+const GalleryIcon = ({ size = 24 }) => (
   <svg
     className="nav__icon"
     viewBox="0 0 24 24"
     width={size}
     height={size}
     fill="none"
+    stroke="currentColor"
+    strokeWidth="1.45"
+    strokeLinecap="round"
+    strokeLinejoin="round"
     aria-hidden="true"
   >
-    <rect
-      x="2.75"
-      y="2.75"
-      width="18.5"
-      height="18.5"
-      rx="5.5"
-      stroke="currentColor"
-      strokeWidth="2.1"
-    />
-    <circle cx="8.6" cy="8.6" r="2.1" fill="currentColor" />
-    <path
-      d="M3.4 17.4L7.7 13.7C8.6 12.9 9.9 13 10.7 13.8C11.4 14.5 12.6 14.5 13.4 13.8L16.2 11.4C17.2 10.6 18.6 10.6 19.6 11.5L21 12.7V16.5C21 19 19 21 16.5 21H7.5C5.2 21 3.4 19.4 3.4 17.4Z"
-      fill="currentColor"
-    />
+    <rect x="3" y="3" width="18" height="18" rx="2.4" />
+    <circle cx="15.2" cy="8.4" r="2.2" />
+    <path d="M3 16.4L8.6 10.8C9 10.4 9.6 10.4 10 10.8L14 14.8" />
+    <path d="M9.6 21L15.6 14.8C16 14.4 16.6 14.4 17 14.8L21 18.8" />
   </svg>
 );
 
