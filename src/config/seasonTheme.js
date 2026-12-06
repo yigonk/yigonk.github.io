@@ -11,7 +11,7 @@ export const SEASON_MODE = "auto";
 
 const THEME_META_COLORS = {
   winter: "#dceeff",
-  summer: "#85ced1",
+  summer: "#59bfc5",
 };
 
 /**

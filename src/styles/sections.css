@@ -482,7 +482,7 @@
 .filter-pill.is-active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--accent-ink, #fff);
 }
 
 .filter-pill__count {
@@ -1129,7 +1129,7 @@
   border-radius: 12px;
   border: 1px solid var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink, #fff);
   font-weight: 600;
   cursor: pointer;
 }

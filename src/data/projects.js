@@ -229,7 +229,7 @@ export const PROJECTS = [
   // ────────────────────────────────────────────────
   {
     id: "portfolio_website",
-    pillars: ["product"],
+    pillars: ["entrepreneurship"],
     title: "Portfolio Website",
     cover: portfolioCover,
     keywords: [

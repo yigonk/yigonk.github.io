@@ -8,6 +8,7 @@
   --tag-bg: #f3f7fc;
   --primary: #dceeff;
   --accent: #688fe5;
+  --accent-ink: #ffffff;
   --accent-rgb: 104, 143, 229;
   --accent-highlight: #688fe5;
   --accent-soft: rgba(104, 143, 229, 0.14);
@@ -28,28 +29,28 @@
 }
 
 :root[data-theme="summer"] {
-  /* Summer theme: Warm Sand + 2027 Pantone Color of the Year (PANTONE 14-4812 Aqua Splash #85CED1) */
-  --bg: #faf5eb;
-  --surface: #fffdf9;
-  --surface-soft: rgba(255, 253, 249, 0.95);
-  --surface-glass: rgba(250, 245, 235, 0.8);
-  --tag-bg: #f1e8d8;
-  --primary: #ede2ce;
-  --pantone-2027: #85ced1;
-  --accent: #2b868c;
-  --accent-rgb: 43, 134, 140;
-  --accent-highlight: #85ced1;
-  --accent-soft: rgba(133, 206, 209, 0.28);
-  --ink: #1c282e;
-  --ink-rgb: 28, 40, 46;
-  --muted: #5a6c74;
-  --border: rgba(28, 40, 46, 0.09);
-  --border-strong: rgba(28, 40, 46, 0.16);
-  --card-fallback-start: #ede2ce;
-  --card-fallback-end: #85ced1;
-  --hero-grad-from: #6fc4c8;
-  --hero-grad-mid: #85ced1;
-  --hero-grad-to: #fff8eb;
+  /* Summer theme: Sandy Shore (#E8D6B5) + Tidal Breeze (#59BFC5) */
+  --bg: #f6eedf;
+  --surface: #fdfaf3;
+  --surface-soft: rgba(253, 250, 243, 0.95);
+  --surface-glass: rgba(246, 238, 223, 0.82);
+  --tag-bg: #e8d6b5;
+  --primary: #e8d6b5;
+  --accent: #59bfc5;
+  --accent-ink: #103c40;
+  --accent-rgb: 89, 191, 197;
+  --accent-highlight: #59bfc5;
+  --accent-soft: rgba(89, 191, 197, 0.25);
+  --ink: #163b3f;
+  --ink-rgb: 22, 59, 63;
+  --muted: #4b6d70;
+  --border: rgba(22, 59, 63, 0.12);
+  --border-strong: rgba(22, 59, 63, 0.2);
+  --card-fallback-start: #e8d6b5;
+  --card-fallback-end: #59bfc5;
+  --hero-grad-from: #59bfc5;
+  --hero-grad-mid: #a9e0e3;
+  --hero-grad-to: #fdfaf3;
   --shadow: 0 10px 26px rgba(45, 36, 22, 0.08);
 }
 
