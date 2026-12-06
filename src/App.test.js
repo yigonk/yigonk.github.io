@@ -1,6 +1,8 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
+import Photo from "./views/Photo";
+import { getFirstCaptionLine } from "./data/gallery";
 import { resolveSeasonTheme } from "./config/seasonTheme";
 
 jest.mock(
@@ -58,5 +60,27 @@ describe("Yigon Kim Portfolio", () => {
     expect(resolveSeasonTheme(new Date(2027, 6, 15), "")).toBe("summer");
     expect(resolveSeasonTheme(new Date(2027, 3, 20), "")).toBe("winter");
     expect(resolveSeasonTheme(new Date(2027, 4, 1), "")).toBe("summer");
+  });
+
+  test("extracts only the first caption line and renders Gallery masonry + carousel lightbox", () => {
+    expect(
+      getFirstCaptionLine(
+        "Golden hour by the lake #travel #bc\nSecond paragraph details\n📍 Kelowna, BC",
+      ),
+    ).toBe("Golden hour by the lake");
+
+    render(<Photo />);
+    const carouselTile = screen.getByRole("button", {
+      name: /Building with the community near Barbilla National Park/i,
+    });
+    fireEvent.click(carouselTile);
+
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    const slideTabs = screen.getAllByRole("tab");
+    expect(slideTabs.length).toBe(3);
+    expect(slideTabs[0]).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.keyDown(window, { key: "ArrowRight" });
+    expect(slideTabs[1]).toHaveAttribute("aria-selected", "true");
   });
 });

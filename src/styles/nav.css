@@ -231,10 +231,10 @@
 }
 
 .nav--dark .nav__dropdown {
-  background: rgba(0, 0, 0, 0.45);
-  color: #e6eefc;
+  background: rgba(18, 18, 20, 0.72);
+  color: #f3f3f1;
   border-color: rgba(255, 255, 255, 0.1);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.36);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
 }
 
 .nav__dropdown--open {
@@ -303,15 +303,15 @@
 }
 
 .nav--dark {
-  background: rgba(11, 18, 32, 0.85) !important;
+  background: rgba(14, 14, 16, 0.86) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
-  color: #e6eefc !important;
-  backdrop-filter: saturate(120%) blur(10px);
+  color: #f3f3f1 !important;
+  backdrop-filter: saturate(140%) blur(12px);
 }
 
 .nav--dark .nav__brand a,
 .nav--dark .nav__link {
-  color: #e6eefc;
+  color: #f3f3f1;
 }
 
 .nav--dark .nav__toggle span {

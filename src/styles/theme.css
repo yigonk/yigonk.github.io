@@ -131,9 +131,9 @@ a {
 }
 
 body.body--dark {
-  --bg: #0b141f;
-  --ink: #e6eefc;
-  --muted: #a9b4c8;
+  --bg: #0e0e10;
+  --ink: #f3f3f1;
+  --muted: #98989f;
 
   background: var(--bg);
   color: var(--ink);
