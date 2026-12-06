@@ -14,16 +14,6 @@ const Projects = ({ activePillar = "all", onChangePillar }) => {
     return PROJECTS.filter((item) => item.pillars.includes(activePillar));
   }, [activePillar]);
 
-  const counts = useMemo(() => {
-    const map = { all: PROJECTS.length };
-    PROJECTS.forEach((item) => {
-      item.pillars.forEach((pillarId) => {
-        map[pillarId] = (map[pillarId] || 0) + 1;
-      });
-    });
-    return map;
-  }, []);
-
   return (
     <section id="projects" className="section projects">
       <SectionHeading>Projects</SectionHeading>
@@ -33,20 +23,25 @@ const Projects = ({ activePillar = "all", onChangePillar }) => {
         role="tablist"
         aria-label="Filter projects by domain"
       >
-        {PILLAR_FILTERS.map((filter) => {
+        {PILLAR_FILTERS.map((filter, index) => {
           const isActive = activePillar === filter.id;
           return (
-            <button
-              key={filter.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`filter-pill${isActive ? " is-active" : ""}`}
-              onClick={() => onChangePillar && onChangePillar(filter.id)}
-            >
-              <span>{filter.label}</span>
-              <span className="filter-pill__count">{counts[filter.id] || 0}</span>
-            </button>
+            <React.Fragment key={filter.id}>
+              {index > 0 && (
+                <span className="filter-sep" aria-hidden="true">
+                  /
+                </span>
+              )}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`filter-tab${isActive ? " is-active" : ""}`}
+                onClick={() => onChangePillar && onChangePillar(filter.id)}
+              >
+                {filter.label}
+              </button>
+            </React.Fragment>
           );
         })}
       </div>

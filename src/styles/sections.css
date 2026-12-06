@@ -456,42 +456,56 @@
 .projects__filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  margin: 0 0 26px;
 }
 
-.filter-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 13.5px;
+.filter-tab {
+  position: relative;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 14.5px;
   font-weight: 500;
+  letter-spacing: -0.005em;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+  transition: color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
 }
 
-.filter-pill:hover {
-  border-color: var(--accent);
-}
-
-.filter-pill.is-active {
+.filter-tab::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: calc(100% - 2px);
+  bottom: 0;
+  height: 1.5px;
   background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink, #fff);
+  transition: right 0.22s ease;
 }
 
-.filter-pill__count {
-  font-size: 12px;
-  opacity: 0.78;
+.filter-tab:hover {
+  color: var(--ink);
+}
+
+.filter-tab.is-active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.filter-tab.is-active::after {
+  right: 2px;
+}
+
+.filter-sep {
+  color: var(--muted);
+  opacity: 0.4;
+  font-size: 13px;
+  user-select: none;
 }
 .projects__list {
   display: grid;
