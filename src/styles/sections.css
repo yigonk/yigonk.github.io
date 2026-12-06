@@ -6,7 +6,7 @@
   /* Section heading controls */
   --sectionTitle: 38px;
   --sectionTitleMobile: 30px;
-  --sectionTitleWeight: 400;
+  --sectionTitleWeight: 600;
   --sectionTitleLH: 1.15;
   --titleBelow: 16px;
 
@@ -138,10 +138,10 @@
 .hero__h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 600;
   font-size: var(--heroTitle, 80px);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
 .hero__title {
@@ -581,8 +581,8 @@
 
 .proj-card__title {
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .proj-card__hover {
@@ -669,7 +669,7 @@
 .modal__title {
   margin: 0 0 6px;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 24px;
 }
 
@@ -943,7 +943,7 @@
 .exp__title {
   margin: 0 0 4px;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .exp__storywrap {
