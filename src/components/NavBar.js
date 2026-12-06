@@ -4,6 +4,32 @@ import brandLogo from "../assets/images/brand-logo.png";
 
 const SECTIONS = ["about", "projects", "experience", "contact"];
 
+const GalleryIcon = ({ size = 22 }) => (
+  <svg
+    className="nav__icon"
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect
+      x="2.75"
+      y="2.75"
+      width="18.5"
+      height="18.5"
+      rx="5.5"
+      stroke="currentColor"
+      strokeWidth="2.1"
+    />
+    <circle cx="8.6" cy="8.6" r="2.1" fill="currentColor" />
+    <path
+      d="M3.4 17.4L7.7 13.7C8.6 12.9 9.9 13 10.7 13.8C11.4 14.5 12.6 14.5 13.4 13.8L16.2 11.4C17.2 10.6 18.6 10.6 19.6 11.5L21 12.7V16.5C21 19 19 21 16.5 21H7.5C5.2 21 3.4 19.4 3.4 17.4Z"
+      fill="currentColor"
+    />
+  </svg>
+);
+
 const NavBar = () => {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -123,26 +149,15 @@ const NavBar = () => {
           </a>
         </nav>
 
-        {/* Right: Gallery link (hidden on Photo/Gallery via nav--compact) + hamburger */}
+        {/* Right: Gallery icon (desktop icon-only, hidden on Gallery via nav--compact) + hamburger */}
         <div className="nav__right">
-          <Link to="/photo" className="nav__link nav__photo">
-            <svg
-              className="nav__icon"
-              viewBox="0 0 24 24"
-              width="17"
-              height="17"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="5" width="18" height="14" rx="2.5" />
-              <circle cx="8.5" cy="10" r="1.5" />
-              <path d="M21 15.5l-4.8-4.8a1.5 1.5 0 0 0-2.1 0L7 17.8" />
-            </svg>
-            <span>Gallery</span>
+          <Link
+            to="/photo"
+            className="nav__link nav__photo"
+            aria-label="Gallery"
+            title="Gallery"
+          >
+            <GalleryIcon size={24} />
           </Link>
 
           <button
@@ -190,22 +205,7 @@ const NavBar = () => {
           Contact
         </a>
         <Link to="/photo" className="nav__dlink">
-          <svg
-            className="nav__icon"
-            viewBox="0 0 24 24"
-            width="17"
-            height="17"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="5" width="18" height="14" rx="2.5" />
-            <circle cx="8.5" cy="10" r="1.5" />
-            <path d="M21 15.5l-4.8-4.8a1.5 1.5 0 0 0-2.1 0L7 17.8" />
-          </svg>
+          <GalleryIcon size={19} />
           <span>Gallery</span>
         </Link>
       </div>

@@ -116,6 +116,19 @@
   display: block;
 }
 
+.nav__photo {
+  padding: 6px;
+}
+
+.nav__photo::after {
+  display: none;
+}
+
+.nav__photo:hover,
+.nav__photo:focus-visible {
+  color: var(--accent);
+}
+
 .nav__link::after {
   content: "";
   position: absolute;
