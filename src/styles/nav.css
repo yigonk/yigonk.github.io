@@ -45,6 +45,9 @@
 
 .nav__brand {
   flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  line-height: 1;
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -53,14 +56,16 @@
 .nav__brandLink {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
 }
 
 .nav__logo {
+  display: block;
   width: 36px;
   height: 36px;
   object-fit: contain;
   flex: 0 0 auto;
+  transform: translateY(2px);
   transition: filter 0.25s ease;
 }
 
