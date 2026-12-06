@@ -145,8 +145,9 @@
 }
 
 .hero__title {
-  padding: 1px 0;
-  line-height: 1.08;
+  padding: 0.04em 0 0.16em;
+  margin-bottom: -0.14em;
+  line-height: 1.12;
   width: fit-content;
   max-width: 100%;
 }
