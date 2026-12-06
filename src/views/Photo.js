@@ -1,6 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import GalleryLightbox from "../components/GalleryLightbox";
 import { GALLERY_ITEMS } from "../data/gallery";
+
+const getColumnCount = (width) => {
+  if (width <= 560) return 1;
+  if (width <= 980) return 2;
+  return 3;
+};
 
 const CarouselBadge = () => (
   <span className="photo-tile__badge" aria-hidden="true">
@@ -27,51 +33,80 @@ const CarouselBadge = () => (
 const Photo = () => {
   const [ready, setReady] = useState(false);
   const [activeIndex, setActiveIndex] = useState(null);
+  const [colCount, setColCount] = useState(() =>
+    typeof window !== "undefined" ? getColumnCount(window.innerWidth) : 3,
+  );
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setReady(true));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
+  useEffect(() => {
+    const onResize = () => setColCount(getColumnCount(window.innerWidth));
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // Distribute items left-to-right, top-to-bottom (latest -> oldest across rows)
+  const columns = useMemo(() => {
+    const cols = Array.from({ length: colCount }, () => []);
+    GALLERY_ITEMS.forEach((item, idx) => {
+      cols[idx % colCount].push({ item, idx });
+    });
+    return cols;
+  }, [colCount]);
+
   return (
     <div className={`page page--dark photo${ready ? " photo--ready" : ""}`}>
       <h1 className="sr-only">Gallery</h1>
 
       <div className="photo__wall" aria-label="Photography gallery">
-        <div className="photo__masonry">
-          {GALLERY_ITEMS.map((item, idx) => {
-            const label =
-              [item.caption, item.location].filter(Boolean).join(" — ") ||
-              `Photo ${idx + 1}`;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                className="photo-tile"
-                aria-label={label}
-                onClick={() => setActiveIndex(idx)}
-              >
-                <img
-                  className="photo-tile__img"
-                  src={item.cover}
-                  alt={item.caption || item.location || ""}
-                  loading="lazy"
-                  decoding="async"
-                />
+        <div
+          className="photo__masonry"
+          style={{ "--galleryCols": colCount }}
+        >
+          {columns.map((col, colIdx) => (
+            <div key={colIdx} className="photo__col">
+              {col.map(({ item, idx }) => {
+                const label =
+                  [item.caption, item.location].filter(Boolean).join(" — ") ||
+                  `Photo ${idx + 1}`;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="photo-tile"
+                    aria-label={label}
+                    onClick={() => setActiveIndex(idx)}
+                  >
+                    <img
+                      className="photo-tile__img"
+                      src={item.cover}
+                      alt={item.caption || item.location || ""}
+                      loading="lazy"
+                      decoding="async"
+                    />
 
-                {item.images.length > 1 && <CarouselBadge />}
+                    {item.images.length > 1 && <CarouselBadge />}
 
-                <div className="photo-tile__overlay" aria-hidden="true">
-                  {item.caption && (
-                    <span className="photo-tile__caption">{item.caption}</span>
-                  )}
-                  {item.location && (
-                    <span className="photo-tile__location">{item.location}</span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
+                    <div className="photo-tile__overlay" aria-hidden="true">
+                      {item.caption && (
+                        <span className="photo-tile__caption">
+                          {item.caption}
+                        </span>
+                      )}
+                      {item.location && (
+                        <span className="photo-tile__location">
+                          {item.location}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
 
