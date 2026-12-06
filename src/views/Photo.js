@@ -12,7 +12,7 @@ const Photo = () => {
     <div className={`page page--dark photo${ready ? " photo--ready" : ""}`}>
       <div className="photo__veil" aria-hidden="true" />
       <section className="section photo__content">
-        <h2>Photo</h2>
+        <h2>Gallery</h2>
         <p>
           Photography gallery coming soon. This will showcase travel, lifestyle,
           and engineering-related shots.

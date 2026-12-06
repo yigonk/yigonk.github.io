@@ -103,11 +103,17 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   padding: 8px 10px;
   color: inherit;
   font-weight: 500;
   transition: color 0.2s ease;
   -webkit-tap-highlight-color: transparent;
+}
+
+.nav__icon {
+  flex: 0 0 auto;
+  display: block;
 }
 
 .nav__link::after {

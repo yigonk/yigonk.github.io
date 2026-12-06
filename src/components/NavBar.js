@@ -123,10 +123,26 @@ const NavBar = () => {
           </a>
         </nav>
 
-        {/* Right: Photo link (hidden on Photo via nav--compact) + hamburger */}
+        {/* Right: Gallery link (hidden on Photo/Gallery via nav--compact) + hamburger */}
         <div className="nav__right">
           <Link to="/photo" className="nav__link nav__photo">
-            Photo
+            <svg
+              className="nav__icon"
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <circle cx="8.5" cy="10" r="1.5" />
+              <path d="M21 15.5l-4.8-4.8a1.5 1.5 0 0 0-2.1 0L7 17.8" />
+            </svg>
+            <span>Gallery</span>
           </Link>
 
           <button
@@ -174,7 +190,23 @@ const NavBar = () => {
           Contact
         </a>
         <Link to="/photo" className="nav__dlink">
-          Photo
+          <svg
+            className="nav__icon"
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2.5" />
+            <circle cx="8.5" cy="10" r="1.5" />
+            <path d="M21 15.5l-4.8-4.8a1.5 1.5 0 0 0-2.1 0L7 17.8" />
+          </svg>
+          <span>Gallery</span>
         </Link>
       </div>
     </header>
