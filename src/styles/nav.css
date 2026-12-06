@@ -50,6 +50,30 @@
   letter-spacing: -0.015em;
 }
 
+.nav__brandLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav__logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  transition: filter 0.25s ease;
+}
+
+.nav--clear .nav__logo,
+.nav--dark .nav__logo {
+  filter: invert(1) brightness(1.1);
+}
+
+.nav__brandSub {
+  font-weight: 400;
+  opacity: 0.78;
+}
+
 .nav__brand a {
   color: inherit;
   text-decoration: none;

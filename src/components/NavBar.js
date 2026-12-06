@@ -77,8 +77,22 @@ const NavBar = () => {
       <div className="nav__wrap">
         {/* Left: brand */}
         <div className="nav__brand">
-          <Link to={{ pathname: "/", hash: "#home" }} onClick={handleBrandClick}>
-            Yigon Kim
+          <Link
+            to={{ pathname: "/", hash: "#home" }}
+            onClick={handleBrandClick}
+            className="nav__brandLink"
+          >
+            <img
+              src={`${process.env.PUBLIC_URL}/logo192.png`}
+              alt=""
+              className="nav__logo"
+              width="30"
+              height="30"
+              aria-hidden="true"
+            />
+            <span className="nav__brandText">
+              Yigon&apos;s <span className="nav__brandSub">Workshop</span>
+            </span>
           </Link>
         </div>
 
