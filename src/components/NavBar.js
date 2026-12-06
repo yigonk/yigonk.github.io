@@ -82,18 +82,16 @@ const NavBar = () => {
             to={{ pathname: "/", hash: "#home" }}
             onClick={handleBrandClick}
             className="nav__brandLink"
+            aria-label="Yigon Kim — Home"
           >
             <img
               src={brandLogo}
               alt=""
               className="nav__logo"
-              width="34"
-              height="34"
+              width="36"
+              height="36"
               aria-hidden="true"
             />
-            <span className="nav__brandText">
-              Yigon&apos;s <span className="nav__brandSub">Workshop</span>
-            </span>
           </Link>
         </div>
 

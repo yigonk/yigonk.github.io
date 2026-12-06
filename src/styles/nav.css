@@ -57,8 +57,8 @@
 }
 
 .nav__logo {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   flex: 0 0 auto;
   transition: filter 0.25s ease;
@@ -67,11 +67,6 @@
 .nav--clear .nav__logo,
 .nav--dark .nav__logo {
   filter: invert(1) brightness(1.1);
-}
-
-.nav__brandSub {
-  font-weight: 400;
-  opacity: 0.78;
 }
 
 .nav__brand a {
