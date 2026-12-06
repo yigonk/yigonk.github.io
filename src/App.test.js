@@ -25,12 +25,12 @@ jest.mock(
 );
 
 describe("Yigon Kim Portfolio", () => {
-  test("renders hero, 4-pillar skills section, and connected project filters", () => {
+  test("renders hero and filters projects by domain", () => {
     render(<App />);
 
     expect(screen.getByText(/I'm Yigon/i)).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: /Skills & Domains/i }),
+      screen.getByRole("heading", { name: /^Projects$/i }),
     ).toBeInTheDocument();
 
     // Filter projects to Buildings via tablist

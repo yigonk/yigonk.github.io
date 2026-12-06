@@ -46,10 +46,6 @@ const Contact = () => {
       <div className="contact__inner">
         {/* LEFT: privacy-conscious direct links */}
         <div className="contact__intro">
-          <p className="contact__lead">
-            Open to conversations about buildings, aerospace, product design,
-            and thoughtful collaborations.
-          </p>
           <ul className="contact__list" aria-label="Direct contact">
             <li>
               <a

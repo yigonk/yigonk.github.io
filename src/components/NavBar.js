@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
-const SECTIONS = ["about", "skills", "projects", "experience", "contact"];
+const SECTIONS = ["about", "projects", "experience", "contact"];
 
 const NavBar = () => {
   const { pathname } = useLocation();
@@ -91,12 +91,6 @@ const NavBar = () => {
             About
           </a>
           <a
-            href="/#skills"
-            className={`nav__link${active === "skills" ? " nav__link--active" : ""}`}
-          >
-            Skills
-          </a>
-          <a
             href="/#projects"
             className={`nav__link${active === "projects" ? " nav__link--active" : ""}`}
           >
@@ -147,12 +141,6 @@ const NavBar = () => {
           className={`nav__dlink${active === "about" ? " nav__dlink--active" : ""}`}
         >
           About
-        </a>
-        <a
-          href="/#skills"
-          className={`nav__dlink${active === "skills" ? " nav__dlink--active" : ""}`}
-        >
-          Skills
         </a>
         <a
           href="/#projects"

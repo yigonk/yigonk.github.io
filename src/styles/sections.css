@@ -389,14 +389,15 @@
 
 .bp-heading .bp-heading__title {
   margin: 0;
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  text-align: center;
 }
 
 .bp-heading__rule {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   display: flex;
   align-items: center;
-  min-width: 48px;
+  min-width: 32px;
   color: var(--accent);
   opacity: 0.58;
 }
@@ -443,86 +444,6 @@
   .bp-heading {
     gap: 12px;
   }
-}
-
-/* =============================================
-   Skills & Domains
-   ============================================= */
-.skills__lead {
-  margin: 0 0 24px;
-  max-width: 62ch;
-  color: var(--muted);
-}
-
-.skills__grid {
-  display: grid;
-  gap: 18px;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-}
-
-@media (min-width: 760px) {
-  .skills__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.skill-card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px 22px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.skill-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(var(--accent-rgb), 0.35);
-}
-
-.skill-card__head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.skill-card__emoji {
-  font-size: 20px;
-  line-height: 1;
-}
-
-.skill-card__title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.skill-card__summary {
-  margin: 0;
-  font-size: 14.5px;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-.skill-card__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 2px 0 4px;
-  padding: 0;
-  list-style: none;
-}
-
-.skill-card__cta {
-  margin-top: auto;
-  align-self: flex-start;
-  padding-top: 6px;
 }
 
 /* =============================================
@@ -1116,13 +1037,6 @@
   justify-self: center;
   text-align: left;
   max-width: 34ch;
-}
-
-.contact__lead {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.6;
 }
 
 .contact__list {

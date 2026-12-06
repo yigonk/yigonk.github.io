@@ -19,10 +19,11 @@ export const EXPERIENCES = [
     date: "2024 – Present",
     location: "Calgary, AB",
     story: [
-      "My long-standing interest in architecture—and my dream of one day building my own home—drew me to Stantec's buildings team. Starting with a 12-month internship, I contributed across multi-disciplinary community projects and learned that working smart in a global consultancy means leveraging shared systems, collaborating across disciplines, and building on proven foundations rather than reinventing the wheel.",
-      "Now continuing full-time as a Mechanical EIT, I pair digital workflow proficiency with deeper hands-on expertise in sustainable building mechanical systems.",
+    "I have always been fond of architecture and dreamt of building my own house one day. My 12-month internship with Stantec helped me step closer to that goal and grow as an engineer in the buildings industry. Being involved in various projects and working with diverse disciplines that support communities was a rewarding experience. Working in a large corporate environment taught me that working smart is about collaborating with people, using resources effectively, building systems, and utilizing what already exists rather than reinventing the wheel.",
+    "After graduation, I am continuing this journey with Stantec as an EIT, bringing my digital proficiency while developing deeper expertise in the buildings industry."
     ],
   },
+
   {
     id: "akcse",
     label: "AKCSE",
@@ -31,10 +32,11 @@ export const EXPERIENCES = [
     date: "2023 – 2025",
     location: "Calgary, AB",
     story: [
-      "Seeing untapped potential in the AKCSE University of Calgary Chapter, I stepped into leadership to establish clearer vision, structure, and communication protocols. By matching responsibilities to each member's strengths, our team energized the chapter, earned local community sponsorship, and significantly strengthened its financial standing.",
-      "Just as valuable were the human lessons: strong outcomes alone do not guarantee alignment. Navigating differing motivations, commitment levels, and communication gaps taught me that lasting leadership depends as much on empathy and clarity as on technical execution.",
-    ],
-  },
+      "Through my research background, academic involvement, and connection to the Korean-Canadian community, I saw the potential of the AKCSE U of C Chapter and wanted to help strengthen it through leadership. During my term, I introduced a clearer vision, organizational structure, and communication protocols. I learned how hard work and passion can become contagious, and how the right resources and responsibilities can help individuals grow. By recognizing and maximizing each person’s strengths, I helped build stronger teams. Eventually, AKCSE was able to attract sponsorship from the local community and significantly improve its financial position.",
+      "However, leadership also came with challenges. Before AKCSE, I assumed that shared goals and strong performance would naturally create alignment. Through this experience, I learned that the balance between individuals and organizations is shaped by many factors beyond great results, including self-interest, misalignment, unclear communication, and different levels of commitment. Navigating these dynamics wisely became one of my most important leadership lessons. It taught me that strong leadership requires more than technical ability."
+    ]
+},
+
   {
     id: "medal",
     label: "MEDAL",
@@ -42,11 +44,13 @@ export const EXPERIENCES = [
     org: "MEDAL",
     date: "2023 – 2024",
     location: "Calgary, AB",
-    story: [
-      "MEDAL was my first step into professional engineering, where professors and researchers trusted me with real autonomy on early-stage hardware. Early on, I leaned too heavily on mentors' approval—until I realized the value of trusting my own engineering judgment, proposing ideas proactively, and testing assumptions firsthand.",
-      "My curiosity and speed of learning led to contributions toward intellectual property formulations, and a mentor's motto—\"you never know until you try\"—continues to shape how I approach every new challenge.",
-    ],
-  },
+    story:[
+    "My time at MEDAL was my first step into professional engineering. I worked with professors and doctors who trusted me with significant freedom and leadership, but at the time, I was still learning how to trust and apply my own engineering judgment. Looking back, I realized that I often stayed within the boundaries of my position and relied too heavily on my mentors’ opinions.",
+    "This experience taught me an important lesson: take action and make full use of my abilities. Moving forward, I became more intentional about bringing ideas forward, challenging assumptions, and creating synergy instead of waiting passively.",
+    "I also learned more about my strengths. My positive attitude and ability to learn quickly were recognized, allowing me to contribute to various intellectual property formulations. One of my favourite mindsets I learned from my mentor was, “you never know until you try” — and that mindset shaped my approach in every field afterward."
+  ]
+    },
+
   {
     id: "suav",
     label: "Schulich UAV",
@@ -54,8 +58,7 @@ export const EXPERIENCES = [
     org: "Schulich UAV",
     date: "2022 – 2023",
     location: "Calgary, AB",
-    story: [
-      "A childhood dream of building my own airplane brought me to Schulich UAV, a competitive engineering team designing carbon-fiber unmanned aircraft. Seeing CAD models come to life through composite fabrication and flight testing—alongside driven peers who raised the bar—ignited my engineering journey and clarified the builder I wanted to become.",
-    ],
+    story:
+      "When I chose to study engineering, I dreamt of building my own airplane. My interest led me to Schulich UAV, a competitive engineering club that builds carbon-fiber unmanned aerial vehicles (UAVs). Through hands-on work in aircraft design, fabrication, and testing, I truly enjoyed seeing how engineering ideas become real systems. Working with passionate peers also pushed me to step up, ignited my motivation to grow, and helped me recognize the areas I needed to improve. This experience became the spark of my engineering journey and helped me develop a clearer vision of the kind of engineer I wanted to become."
   },
 ];
