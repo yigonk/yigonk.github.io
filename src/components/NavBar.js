@@ -165,10 +165,10 @@ const NavBar = () => {
 
           <button
             type="button"
-            className="nav__toggle"
+            className={`nav__toggle${menuOpen ? " nav__toggle--open" : ""}`}
             aria-expanded={menuOpen}
             aria-controls="nav-menu"
-            aria-label="Open menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((v) => !v)}
           >
             <span />
@@ -208,8 +208,7 @@ const NavBar = () => {
           Contact
         </a>
         <Link to="/photo" className="nav__dlink">
-          <GalleryIcon size={19} />
-          <span>Gallery</span>
+          Gallery
         </Link>
       </div>
     </header>
