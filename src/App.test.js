@@ -2,6 +2,7 @@ import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import App from "./App";
 import Photo from "./views/Photo";
+import galleryRaw from "./data/gallery.json";
 import { getFirstCaptionLine } from "./data/gallery";
 import { resolveSeasonTheme } from "./config/seasonTheme";
 
@@ -81,5 +82,29 @@ describe("Yigon Kim Portfolio", () => {
 
     fireEvent.keyDown(window, { key: "ArrowRight" });
     expect(slideTabs[1]).toHaveAttribute("aria-selected", "true");
+  });
+
+  test("renders cross-disciplinary Technical Toolkit in About Me and 3-part ProjectModal sections", () => {
+    render(<App />);
+
+    expect(screen.getByText("Buildings & BIM")).toBeInTheDocument();
+    expect(screen.getByText("Simulation & Analysis")).toBeInTheDocument();
+    expect(screen.getByText("Design, Prototyping & Code")).toBeInTheDocument();
+
+    const scramjetCard = screen.getByRole("button", {
+      name: /Scramjet CFD details/i,
+    });
+    fireEvent.click(scramjetCard);
+
+    expect(screen.getByText("Context & Initiative")).toBeInTheDocument();
+    expect(screen.getByText("Technical Approach")).toBeInTheDocument();
+    expect(screen.getByText("Outcome & Takeaway")).toBeInTheDocument();
+  });
+
+  test("strips raw Unix timestamps from gallery.json metadata", () => {
+    expect(Array.isArray(galleryRaw)).toBe(true);
+    galleryRaw.forEach((entry) => {
+      expect(entry).not.toHaveProperty("timestamp");
+    });
   });
 });

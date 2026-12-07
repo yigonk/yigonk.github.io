@@ -80,14 +80,25 @@ const ProjectModal = ({ item, onClose }) => {
               </div>
             )}
 
-            {Array.isArray(item.description) ? (
+            {Array.isArray(item.sections) && item.sections.length > 0 ? (
+              <div className="modal__sections">
+                {item.sections.map((sec, i) => (
+                  <div key={i} className="modal__section">
+                    <h4 className="modal__sectionLabel">{sec.label}</h4>
+                    <p className="modal__desc">{sec.body}</p>
+                  </div>
+                ))}
+              </div>
+            ) : Array.isArray(item.description) ? (
               item.description.map((para, i) => (
                 <p key={i} className="modal__desc">
                   {para}
                 </p>
               ))
             ) : (
-              <p className="modal__desc">{item.description || "More details coming soon."}</p>
+              <p className="modal__desc">
+                {item.description || "More details coming soon."}
+              </p>
             )}
 
             {item.link && (
