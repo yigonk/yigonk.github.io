@@ -14,16 +14,18 @@ export const PILLAR_FILTERS = [
  */
 export const TECHNICAL_TOOLKIT = [
   {
-    domain: "Buildings & BIM",
-    items: "Mechanical Systems (HVAC/Plumbing) • Revit • Dynamo • IES VE",
-  },
-  {
-    domain: "Simulation & Analysis",
-    items: "CFD (OpenFOAM) • FEA • MATLAB • Thermal & Compressible Flow",
-  },
-  {
-    domain: "Design, Prototyping & Code",
+    domain: "CAD & CAE",
     items:
-      "SolidWorks • Onshape • DFM/DFA • Composites & 3D Printing • Sensor/DAQ (Arduino, LabVIEW) • Python • Git",
+      "SolidWorks • Revit • Siemens NX • CATIA • ANSYS • IES VE • Python",
+  },
+  {
+    domain: "Engineering Analysis",
+    items:
+      "FEA • CFD • Tolerance Analysis • Root-Cause Analysis • Code Analysis • Thermal & Fluid Systems",
+  },
+  {
+    domain: "Design & Prototyping",
+    items:
+      "DFM / DFA • GD&T (ASME Y14.5) • Rapid Prototyping • Composites & Lightweight Structures • Multidisciplinary Integration",
   },
 ];

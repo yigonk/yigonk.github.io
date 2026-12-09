@@ -184,6 +184,34 @@
   white-space: nowrap;
 }
 
+.hero__hashtagLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.hero__hashtagArrow {
+  color: #f1f5f9;
+  opacity: 0.72;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.hero__hashtagLink:hover,
+.hero__hashtagLink:focus-visible {
+  color: #ffffff;
+}
+
+.hero__hashtagLink:hover .hero__hashtagArrow,
+.hero__hashtagLink:focus-visible .hero__hashtagArrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;

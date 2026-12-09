@@ -87,9 +87,9 @@ describe("Yigon Kim Portfolio", () => {
   test("renders cross-disciplinary Technical Toolkit in About Me and 3-part ProjectModal sections", () => {
     render(<App />);
 
-    expect(screen.getByText("Buildings & BIM")).toBeInTheDocument();
-    expect(screen.getByText("Simulation & Analysis")).toBeInTheDocument();
-    expect(screen.getByText("Design, Prototyping & Code")).toBeInTheDocument();
+    expect(screen.getByText("CAD & CAE")).toBeInTheDocument();
+    expect(screen.getByText("Engineering Analysis")).toBeInTheDocument();
+    expect(screen.getByText("Design & Prototyping")).toBeInTheDocument();
 
     const scramjetCard = screen.getByRole("button", {
       name: /Scramjet CFD details/i,

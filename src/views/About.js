@@ -13,18 +13,17 @@ const About = () => {
           <p className="about__p">
             I’m a Korean-Canadian <span aria-hidden="true">🇰🇷🇨🇦</span>{" "}
             Mechanical Engineer-In-Training (EIT) based in Calgary, Alberta. I
-            hold a Bachelor’s degree in Mechanical Engineering with an Aerospace
-            Minor from the University of Calgary and currently design mechanical
-            building systems at Stantec.
+            graduated from the University of Calgary with a Bachelor’s degree in
+            Mechanical Engineering and an Aerospace Minor. Currently, I work at
+            Stantec designing mechanical systems for buildings.
           </p>
 
           <p className="about__p">
-            My motivation spans buildings, aircraft, and everyday hardware—driven
-            by a long-term goal to build products and ventures that make a
-            tangible difference in daily life. I work best at the intersection
-            of analytical engineering, digital automation, and collaborative
-            leadership, bringing people’s individual strengths together to turn
-            complex technical ideas into practical systems.
+            My engineering motivation is centered on buildings, aircraft, and
+            everyday products, because those are the things I eventually want to
+            design and build myself. I’m good at bridging people’s strengths to
+            form a stronger team, and I like to build practical systems using
+            innovative technology.
           </p>
 
           <dl className="about__toolkit" aria-label="Technical toolkit">
