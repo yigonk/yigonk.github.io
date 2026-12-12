@@ -49,7 +49,7 @@ const resolveImageUrl = (src) => {
  * Starter sample items using your existing photos so the masonry grid,
  * hover rollover, and multi-photo carousel lightbox work immediately.
  * Once `npm run sync:gallery -- /path/to/instagram-export` populates
- * `src/data/gallery.json`, synced @yigon_ posts automatically take over.
+ * `src/data/gallery.json`, synced gallery posts automatically take over.
  */
 const STARTER_GALLERY = [
   {

@@ -79,7 +79,7 @@ const Experience = () => {
       style={{
         "--railTop": "88px",
         "--railH": "calc(100vh - 128px)",
-        "--panelMax": "50vh",
+        "--panelMax": "62vh",
         "--panelW": "560px",
       }}
     >

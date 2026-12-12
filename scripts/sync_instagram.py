@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Local Instagram (@yigon_) -> Portfolio Gallery Sync Tool
+Local Instagram -> Portfolio Gallery Sync Tool
 
 Usage:
   1) From an Instagram JSON Data Export folder (Settings -> Download your information -> JSON):
-       npm run sync:gallery -- ~/Downloads/instagram-yigon_-YYYY-MM-DD
+       npm run sync:gallery -- ~/Downloads/instagram-export-YYYY-MM-DD
 
   2) Or from any plain folder of images:
        npm run sync:gallery -- ~/Desktop/my-gallery-photos
@@ -291,10 +291,12 @@ def sync_from_ig_export(export_dir: str, post_json_files: list):
         )
 
     results.sort(key=lambda x: x.get("timestamp", 0), reverse=True)
+    for item in results:
+        item.pop("timestamp", None)
     with open(GALLERY_JSON, "w", encoding="utf-8") as fp:
         json.dump(results, fp, indent=2, ensure_ascii=False)
         fp.write("\n")
-    print(f"Synced {len(results)} @yigon_ posts into {GALLERY_JSON}")
+    print(f"Synced {len(results)} gallery posts into {GALLERY_JSON}")
 
 
 def sync_from_plain_folder(folder: str):

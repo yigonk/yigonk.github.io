@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import heroImg from "../assets/images/hero.jpg";
+import { BlueprintArrow } from "./BlueprintArrow";
 
 const Hero = () => {
   const ref = useRef(null);
@@ -38,8 +39,17 @@ const Hero = () => {
   }, []);
 
   const hashtags = [
-    "# Mechanical Engineer-In-Training (EIT)",
+    { label: "# Mechanical Engineer-In-Training (EIT)", href: "#projects" },
   ];
+
+  const handleJump = (event, href) => {
+    const target = document.querySelector(href);
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+      window.history.replaceState(null, "", href);
+    }
+  };
 
   return (
     <section
@@ -87,8 +97,16 @@ const Hero = () => {
         </h1>
         <ul className="hero__hashtags" aria-label="Personal descriptors">
           {hashtags.map((tag) => (
-            <li key={tag} className="hero__hashtag">
-              {tag}
+            <li key={tag.label} className="hero__hashtag">
+              <a
+                href={tag.href}
+                className="hero__hashtagLink"
+                onClick={(event) => handleJump(event, tag.href)}
+                aria-label={`${tag.label} — Jump to Projects`}
+              >
+                <span>{tag.label}</span>
+                <BlueprintArrow className="hero__hashtagArrow" />
+              </a>
             </li>
           ))}
         </ul>

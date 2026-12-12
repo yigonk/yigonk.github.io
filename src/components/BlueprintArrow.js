@@ -59,3 +59,22 @@ export const BlueprintArrow = ({ className = "" }) => {
     </svg>
   );
 };
+
+/**
+ * Compact 3:1 ASME leader pointer for blueprint spec rows.
+ */
+export const BlueprintTick = ({ className = "" }) => {
+  return (
+    <svg
+      className={`bp-tick${className ? ` ${className}` : ""}`}
+      viewBox="0 0 18 8"
+      width="16"
+      height="8"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <line x1="0" y1="4" x2="9.5" y2="4" stroke="currentColor" strokeWidth="1.15" />
+      <polygon points="17.5,4 8.5,1.6 8.5,6.4" fill="currentColor" />
+    </svg>
+  );
+};
