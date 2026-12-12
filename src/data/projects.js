@@ -2,6 +2,8 @@ import crcCover from "../assets/images/projects/calgary_radiopharmaceutical_cent
 import crcImg02 from "../assets/images/projects/calgary_radiopharmaceutical_centre/crc_02.jpg";
 import crcImg03 from "../assets/images/projects/calgary_radiopharmaceutical_centre/crc_03.jpg";
 import revitDynamoCover from "../assets/images/projects/revit_dynamo_tool/revit_dynamo_cover.svg";
+import revitAirflowVisualImg from "../assets/images/projects/revit_dynamo_tool/revit_airflow_visual.jpg";
+import revitWorkflowImg from "../assets/images/projects/revit_dynamo_tool/revit_workflow_architecture.svg";
 import scramjetCover from "../assets/images/projects/scramjet_cfd/scramjet_cfd_01.png";
 import scramjetImg02 from "../assets/images/projects/scramjet_cfd/scramjet_cfd_02.png";
 import scramjetImg03 from "../assets/images/projects/scramjet_cfd/scramjet_cfd_03.png";
@@ -27,6 +29,7 @@ import portfolioCover from "../assets/images/projects/portfolio_website/portfoli
 import tutoringCover from "../assets/images/projects/tutoring_business/tutoring_business_01.png";
 import tutoringImg02 from "../assets/images/projects/tutoring_business/tutoring_business_02.png";
 import tutoringImg03 from "../assets/images/projects/tutoring_business/tutoring_business_03.png";
+import tutoringCurveImg from "../assets/images/projects/tutoring_business/tutoring_learning_curve.svg";
 import uavCover from "../assets/images/projects/uav/uav_01.jpg";
 import uavImg02 from "../assets/images/projects/uav/uav_02.jpg";
 import uavImg03 from "../assets/images/projects/uav/uav_03.jpg";
@@ -77,13 +80,14 @@ export const PROJECTS = [
   // ────────────────────────────────────────────────
   {
     id: "calgary_radiopharmaceutical_centre",
-    title: "Calgary Radiopharmaceutical Centre",
+    title: "Calgary Radiopharmaceutical / Cyclotron Centre",
     pillars: ["buildings"],
     cover: crcCover,
     keywords: [
       "healthcare infrastructure",
       "mechanical building systems",
-      "HVAC",
+      "cancer treatment",
+      "cyclotron",
       "multi-disciplinary design"
     ],
     date: "2024–Present",
@@ -100,22 +104,22 @@ export const PROJECTS = [
       },
       {
         label: "Technical Approach",
-        body: "As part of Stantec’s buildings mechanical team, I contributed to mechanical and HVAC systems design and Revit BIM coordination, collaborating across architectural, structural, and electrical disciplines to meet the strict environmental and spatial demands of a specialized healthcare facility."
+        body: "As part of Stantec’s buildings mechanical team, I contributed to HVAC, plumbing, and fire protection design as well as Revit BIM coordination—collaborating across architectural, structural, and electrical disciplines to meet the strict environmental and spatial demands of a specialized healthcare facility."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Gained practical experience delivering complex, multi-disciplinary public healthcare infrastructure at scale. (All project details and architectural renderings shown here are publicly available through the Government of Alberta.)"
+        body: "Gained practical design experience working with public healthcare infrastructure codes and standards, where specialized facility requirements demanded close multi-disciplinary collaboration alongside the client and specialized equipment suppliers. Upon completion, this facility will advance cancer treatment and diagnostic technology in Calgary."
       }
     ],
     images: [crcImg02, crcImg03]
   },
 
   // ────────────────────────────────────────────────
-  // 0b. Revit / Dynamo / Python Automated Calculation Tool (Placeholder)
+  // 0b. Revit / Python Automated Calculation Tool
   // ────────────────────────────────────────────────
   {
     id: "revit_dynamo_tool",
-    title: "Revit / Dynamo Automated Calculation Tool",
+    title: "Revit / Python Automated Calculation Tool",
     pillars: ["buildings", "entrepreneurship"],
     cover: revitDynamoCover,
     keywords: [
@@ -123,7 +127,8 @@ export const PROJECTS = [
       "Dynamo",
       "Python",
       "BIM automation",
-      "workflow optimization"
+      "workflow optimization",
+      "AI-assisted development"
     ],
     date: "2026",
     location: "Calgary, AB",
@@ -131,17 +136,18 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "Identified an opportunity to streamline recurring mechanical engineering checks by connecting live Revit BIM parameters directly to automated calculation logic."
+        body: "Mechanical engineers routinely shuttle building load-calculation data back and forth across Revit, Excel, and load software like TRACE or IES VE—a manual workflow that becomes increasingly tedious and error-prone as building size grows. Although an open concept for Revit-based load automation already existed, a steep learning curve limited practical adoption. I took initiative to adapt and retrofit the tool so our team could store calculation data directly inside Revit Spaces as a single source of truth."
       },
       {
         label: "Technical Approach",
-        body: "Developed an in-Revit automation workflow using Dynamo with embedded Python scripting, linking model data directly to standardized calculation routines to reduce manual data transfer and rework."
+        body: "Using AI-assisted Python development, I refactored the core calculation logic while using Dynamo as the integration bridge into Revit. Because mechanical engineers are designers first—not full-time programmers—I focused on making the underlying algorithm clear and transparent: defining custom Revit Space parameters, automating early-stage ventilation and load calculations into Revit schedules and visual floor plans, and simplifying inputs so designers can run and verify results confidently."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Accelerated routine engineering checks and established a reusable Revit–Dynamo–Python pipeline that the team can extend to future custom BIM tools. (In progress — detailed technical write-up and visuals coming soon.)"
+        body: "Significantly accelerated early-stage ventilation and load calculations compared to traditional load software and Excel spreadsheets, reduced manual data-transfer errors, and established a streamlined Revit–Dynamo–Python workflow that frees engineers to focus on higher-value design decisions."
       }
-    ]
+    ],
+    images: [revitAirflowVisualImg, revitWorkflowImg]
   },
 
   // ────────────────────────────────────────────────
@@ -166,15 +172,15 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "Physical hypersonic testing and commercial solvers carry steep cost barriers. Partnering with AERO-CORE and North Vector Dynamics, our capstone team set out to build an accessible, validated open-source CFD workflow in OpenFOAM to analyze an X-51A/MAX-2-inspired scramjet inlet–isolator—the region governing shock compression and downstream engine stability."
+        body: "Physical hypersonic testing and commercial CFD solvers carry steep cost barriers. Partnering with AERO-CORE and North Vector Dynamics, our capstone team set out to build an accessible, validated open-source CFD workflow in OpenFOAM—where I served as a CFD Analyst—to analyze an X-51A/MAX-2-inspired scramjet inlet–isolator, the region governing shock compression and downstream engine stability."
       },
       {
         label: "Technical Approach",
-        body: "Because hypersonic internal flow is highly sensitive to mesh quality, shock–boundary-layer interactions, and solver numerics, I helped establish benchmark verification and validation cases before running parametric cowl-lip geometry studies in Linux/OpenFOAM to evaluate shock behavior, compression, and total pressure recovery."
+        body: "Because hypersonic simulations can easily produce misleading results if the solver or mesh is slightly off, we built confidence in the setup step by step before modeling the target inlet. I tested multiple OpenFOAM compressible solvers on benchmark shock cases and selected a hybrid solver (reactingPimpleCentralFoam) suited for both high-speed shocks and future combustion studies. We validated simulated shock patterns and surface pressures against published experimental data, confirmed mesh independence through a three-level Grid Convergence Index study, and gradually progressed from inviscid verification cases into full viscous turbulent simulations (k–ω SST with y+ ≈ 1) using the University of Calgary’s ARC high-performance computing cluster."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Identified the peak-performance cowl-lip configuration, characterized the non-linear performance trade-offs across geometry variations, and delivered a validated, reusable OpenFOAM workflow for future sponsor R&D."
+        body: "Validated the baseline inlet–isolator model closely against published literature and evaluated cowl-lip geometry variations to identify the peak-performance configuration. The study characterized the non-linear trade-off between total pressure recovery and compression ratio alongside inlet unstart sensitivity—delivering a validated, reusable OpenFOAM workflow for future sponsor R&D."
       }
     ],
     images: [
@@ -207,15 +213,15 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "Rather than treating commercial FEA software as a black box, I built a 2D steady-state thermal finite element solver from first principles in MATLAB to analyze heat dissipation across a printed circuit board."
+        body: "Commercial FEA packages make it easy to generate contour plots without seeing what actually drives numerical accuracy. To build first-principles command of thermal simulation, I engineered a custom 2D steady-state anisotropic heat-conduction solver from scratch in MATLAB to model a printed circuit board under spatially varying internal heat generation and mixed cooling boundaries."
       },
       {
         label: "Technical Approach",
-        body: "I discretized the PCB geometry into structured quadrilateral elements and implemented the weak-form heat equation, shape functions, Gaussian quadrature integration, and global matrix assembly—modeling internal heat generation alongside fixed-temperature cooling, insulated edges, and convective boundaries, followed by mesh-convergence and parametric heat-load studies."
+        body: "I coded the complete FEA pipeline manually—from multi-block structured meshing (2 to 512 quadrilateral elements) to weak-form derivation, Jacobian mapping, Gaussian quadrature, and global matrix assembly—incorporating directional thermal conductivity, a fixed-temperature heat sink, insulated walls, and a slanted convective boundary. Alongside a parametric heat-load sweep, I implemented both 1st-order bilinear (Q4) and 2nd-order quadratic (Q9) elements to compare mesh refinement (h-refinement) against higher-order interpolation (p-refinement) when integrating heat flow into the sink."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Verified numerical convergence across mesh refinements and mapped thermal hotspots under increasing power loads, building end-to-end command of FEA formulation, solver coding, and engineering verification."
+        body: "Verified asymptotic heat-flux convergence across the refinement sweep and showed that upgrading from linear (Q4) to quadratic (Q9) elements on the same 32-element mesh improved boundary heat-flux accuracy by over 18%—matching a 512-element linear mesh with 16× fewer elements because heat flux depends directly on temperature gradients. Demonstrates end-to-end mastery of FEA math, solver verification, and engineering interpretation."
       }
     ],
     images: [feaImg02, feaImg03, feaImg04]
@@ -241,15 +247,15 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "Travelled to Las Brisas de Pacuarito near Barbilla National Park, Costa Rica with Developing World Connections to gain hands-on field construction experience and contribute directly to community infrastructure."
+        body: "I travelled to Costa Rica out of personal curiosity to gain hands-on construction experience and see how engineering work can make a direct impact on a local community. The project took place in Las Brisas de Pacuarito, a rural community near Barbilla National Park, where limited infrastructure and economic opportunities create everyday challenges for local residents."
       },
       {
         label: "Technical Approach",
-        body: "Worked alongside local residents and team members on-site to build a reinforced-structure native tree nursery integrated with a basic irrigation system, adapting practical construction steps to real field material and site conditions."
+        body: "Working on-site alongside the community, we constructed a tree nursery with a reinforced structure and a basic irrigation system designed to support native plant production, local biodiversity, and sustainable rural development. Taking part in the physical build showed me how even small infrastructure projects can support larger environmental and community goals. Just as memorable was connecting with local residents, who welcomed us with amazing food, hospitality, local tours, and a glimpse into their everyday life."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Delivered a functional nursery supporting native plant production, biodiversity, and sustainable rural livelihoods—while deepening my appreciation for how design, materials, and labour connect in the field as I work toward my personal goal of one day building my own home."
+        body: "This experience was deeply meaningful to me because I have always wanted to build my own house one day. Working directly on-site gave me a practical perspective on construction and a lasting appreciation for the connection between design, labour, materials, and community impact."
       }
     ],
     images: [
@@ -286,15 +292,15 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "Designed and built this custom web application to connect my cross-disciplinary engineering work in one interactive space, while testing how modern AI coding tools can accelerate software development for hardware and systems engineers."
+        body: "A static one-page resume rarely captures how an engineer thinks, connects ideas, or brings energy to their work. Rather than using a pre-made website template, I wanted to design my own custom front-end UI/UX from scratch by hard-coding the site with the support of AI."
       },
       {
         label: "Technical Approach",
-        body: "Architected a modular React single-page application featuring seasonal theming, domain filtering, accessible modals, and automated GitHub Pages deployment in VS Code. Directed AI coding assistants through structured specifications, UI constraints, and manual code review to catch edge cases and maintain clean component structure."
+        body: "I built the site as a custom React application in VS Code, using GitHub to manage versions and deployment while working alongside AI coding agents to implement features and refine styling. Understanding the overall code structure and layout allowed me to steer the design purposefully—using clear prompts, specific goals, and careful review whenever AI outputs drifted from what I wanted."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Shipped a fast, maintainable custom site and established a repeatable AI-augmented development workflow that I now apply to building custom engineering and productivity tools."
+        body: "Shipped a custom-designed portfolio that conveys my ideas and energy far more effectively than a one-page resume. More importantly, I learned how to prompt effectively and bring out the best from modern AI agent tools to boost my productivity—discovering that clear engineering intent and structure matter far more than memorizing syntax, and opening new possibilities for building custom tools throughout my career."
       }
     ]
   },
@@ -321,18 +327,19 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "Drawing on three years of tutoring experience, I noticed most tutoring focuses narrowly on short-term test scores, whereas parents ultimately want structured habits and long-term student independence. I launched an independent tutoring service built around that gap."
+        body: "Drawing on three years of tutoring experience, I spotted a clear market gap: traditional tutoring competes as indefinite homework help focused strictly on short-term grades, whereas parents ultimately want structured habits and long-term student independence. Instead of selling open-ended hourly help, I launched an independent, productized tutoring venture positioned as a premium, time-bound 3–4 month program designed to help students learn faster and reclaim time beyond academics."
       },
       {
         label: "Technical Approach",
-        body: "Developed a structured mentorship curriculum around the DEAL framework (Define, Eliminate, Automate, Liberate), backed by defined learning roadmaps, regular progress reports, and parent consultations to make student growth transparent and measurable."
+        body: "Built the venture as a structured micro-business from the ground up. I productized a modular curriculum around the DEAL framework (Define study and career strategy, Eliminate distractions, Automate routines with AI tools, and Liberate independent learning), backed by formal service contracts, monthly advance billing, standardized monthly progress reports, and parent consultations. I also designed targeted marketing materials emphasizing structured milestones and limited availability to differentiate from commodity tutoring."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Built strong client trust in a competitive market and achieved rates up to 55.5% above typical local market wages—sharpening practical skills in value positioning, client communication, and service design."
+        body: "Successfully positioned a premium offering in a crowded market and commanded rates up to 55.5% above typical local tutoring wages. Running the venture end-to-end—from market positioning and sales communication to client contracts and service operations—sharpened practical entrepreneurial skills in turning domain expertise into a high-trust, repeatable service."
       }
     ],
     images: [
+      tutoringCurveImg,
       tutoringImg02,
       tutoringImg03
     ]
@@ -359,15 +366,15 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "During my summer exchange at TU Berlin, our team designed, built, and launched a CanSat rover engineered to log flight data, descend under parachute, release its canopy on touchdown, and drive autonomously under strict mass and volume limits. I took initiative to design a compact, single-event parachute release mechanism."
+        body: "During a four-week space engineering sprint at TU Berlin (progressing through formal PDR, CDR, and FRR design reviews to a ~100 m rocket launch), our team built a CanSat rover required to log telemetry, descend under parachute, detach its canopy on touchdown, and drive 5 m on command—all within a strict soda-can envelope (Ø66 mm × 115 mm, under 300 g). With internal volume tightly packed by electronics, wiring, and drive motors, I took ownership of designing a minimal-mass parachute release mechanism."
       },
       {
         label: "Technical Approach",
-        body: "To save mass, volume, and wiring by eliminating a dedicated release servo, I integrated a mechanical release directly into the 3D-printed bay—using the rover’s existing wheel actuation to pull a retention pin against a preloaded ejection spring."
+        body: "Once the rover lands and detaches its canopy, a dedicated release servo becomes dead weight for the rest of the mission. Because detachment is a one-time event, I eliminated the dedicated servo entirely—saving 24 g in actuator mass alone, or up to ~10% of the 300 g target budget once mounting hardware and wiring were included. Instead, I integrated a compact mechanical release directly into the 3D-printed housing: a cord tied to the existing wheel drive motor pulled a retention pin against a preloaded ejection spring, converting initial wheel rotation into a single-event canopy release with minimal part count."
       },
       {
         label: "Outcome & Takeaway",
-        body: "During deployment testing, concentrated spring reaction loads fractured the 3D-printed housing wall before the pin cleared cleanly. Analyzing that root cause delivered a lasting hardware design lesson in validating transient load paths, print orientation, and local structural reinforcement early in prototyping."
+        body: "Although the overall chassis met the mass/size envelope and survived recovery, localized spring reaction loads fractured the 3D-printed release bay wall during deployment before the pin cleared cleanly. Analyzing that failure alongside 3D-print feature tolerances and wiring-volume constraints delivered a lasting hardware lesson in validating transient load paths, wall reinforcement, and print orientation early in physical prototyping."
       }
     ],
     images: [
@@ -402,15 +409,15 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "As the buildings industry increasingly adopts IES VE for detailed energy and thermal load modelling, I took initiative during my Stantec internship to help standardize workflow adoption for current and incoming team members."
+        body: "IES VE is built primarily for full-building energy and sustainability studies, so standard training material—including six-hour general video walkthroughs—covers far more than a mechanical HVAC design team needs day to day. Seeing that steep learning curve slow practical adoption during my internship, I took initiative to dive into the software myself and filter out a focused workflow specifically for mechanical load calculations."
       },
       {
         label: "Technical Approach",
-        body: "Authored a structured, step-by-step internal reference manual covering project setup, modelling procedures, annotated screenshots, QA checkpoints, and practical troubleshooting—turning hands-on workflow lessons into a self-serve guide rather than relying on repeated one-on-one walkthroughs."
+        body: "Distilled hours of broad video training into a concise, step-by-step internal reference manual tailored to our mechanical team’s exact use case. Structured the guide around project setup, geometry and thermal-zone modelling procedures, annotated screenshots, QA checkpoints, and practical troubleshooting—turning hands-on lessons into a self-serve reference rather than relying on repeated one-on-one walkthroughs."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Streamlined team onboarding and promoted consistent energy-modelling practices, reinforcing how clear technical documentation multiplies engineering efficiency across a team."
+        body: "Compressed a six-hour general learning curve into an accessible, repeatable onboarding guide for mechanical designers—promoting consistent modelling practices across the team and reinforcing how targeted documentation multiplies engineering productivity."
       }
     ],
     images: [
@@ -442,15 +449,15 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "As part of Schulich UAV preparing for the AUVSI SUAS competition, our team developed an autonomous fixed-wing aircraft engineered for navigation, remote sensing, obstacle avoidance, and payload air-drop."
+        body: "As part of Schulich UAV, our team designed and manufactured an autonomous fixed-wing aircraft from the ground up to meet demanding mission requirements—including a 12-mile loaded flight range, autonomous navigation, onboard imaging, and multi-payload air drops within a 55 lb takeoff ceiling."
       },
       {
         label: "Technical Approach",
-        body: "On the mechanical team, I modeled detailed components and full-aircraft assemblies in SolidWorks and Onshape, 3D-printed internal structural tooling and molds, and fabricated lightweight composite aerostructures—combining foam cores, aluminum bulkheads, and carbon-fiber spars with wet layup and vacuum-bagging techniques."
+        body: "Working across the full mechanical cycle, I helped translate mission constraints into aerodynamic layouts analyzed in XFLR5, CAD assemblies in SolidWorks and Onshape, and structural FEA in Simcenter Femap and Autodesk Inventor Nastran. Manufacturing combined a wide range of materials and processes—carbon fiber, aluminum, foam, and 3D-printed parts: wings were fabricated from hot-cut foam cores reinforced with aluminum spars and finished with carbon-fiber wet layup, epoxy coating, and vacuum bagging, while the carbon-fiber fuselage was produced using a similar composite layup process over custom molds."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Gained end-to-end aircraft development experience balancing aerodynamics, structural stiffness, weight budgets, and manufacturability—skills I continue applying to a sub-250 g personal RC aircraft and toward my long-term dream of building a personal rideable aircraft."
+        body: "Gained start-to-finish aircraft development experience balancing aerodynamic performance, structural stiffness, weight budgets, and manufacturability—hands-on skills I now apply to designing a sub-250 g personal RC aircraft and toward my long-term dream of building a personal rideable aircraft."
       }
     ],
     images: [
@@ -493,15 +500,15 @@ export const PROJECTS = [
     sections: [
       {
         label: "Context & Initiative",
-        body: "Selected during my undergraduate research term at MEDAL to lead experimental testbed development for an early-stage hydrogen and methane separation research project."
+        body: "Selected during my undergraduate research term at MEDAL to lead experimental testbed development for an early-stage hydrogen and methane separation research program. Turning the concept into a reliable benchtop rig meant owning the full instrumentation, pressure and flow control, and component-sourcing architecture from the ground up."
       },
       {
         label: "Technical Approach",
-        body: "Designed, sourced, and integrated the system’s sensing, pressure-control, and data-acquisition workflow. Connected hydrogen and particle sensors, pump and pressure regulators, Arduino circuitry, and LabVIEW/vendor DAQ tools while procuring domestic and international components to meet material and repeatability requirements."
+        body: "Built and integrated a closed-loop gas-testing and recirculation rig combining mass flow controllers (MFCs), control valves, PWM-driven mini-pumps, and multi-sensor instrumentation. On the data-acquisition side, I developed and compared parallel logging paths—interfacing industrial 4–20 mA gas sensors into LabVIEW DAQ versus vendor software to evaluate signal-conditioning and sampling-rate trade-offs—alongside Arduino and MATLAB routines for particle and ambient reference (pressure, temperature, and humidity) sensing. I also experimentally calibrated pump pressure-versus-power behavior to stabilize operating pressures during controlled injection runs, and sourced specialized components from domestic and international suppliers to meet material-compatibility and manufacturability requirements."
       },
       {
         label: "Outcome & Takeaway",
-        body: "Delivered a calibrated, repeatable experimental platform for ongoing lab testing and contributed to patent formulation—gaining firsthand experience translating early-stage academic R&D into protectable industry applications."
+        body: "Delivered a calibrated, repeatable experimental testbed supporting ongoing lab validation and contributed directly to patent formulation. Beyond benchtop testing, I also explored the manufacturability of the separation chamber—evaluating fabrication feasibility, material compatibility, and supplier sourcing. Working across hardware integration, DAQ troubleshooting, and DFM considerations gave me firsthand experience bridging early-stage R&D with prototype product design."
       }
     ],
     images: [
