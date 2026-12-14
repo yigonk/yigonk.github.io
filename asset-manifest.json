@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.d437243f.css",
-    "main.js": "/static/js/main.dcf2be65.js",
+    "main.css": "/static/css/main.499f168e.css",
+    "main.js": "/static/js/main.9fb3fbd7.js",
     "static/js/307.328f738c.chunk.js": "/static/js/307.328f738c.chunk.js",
     "static/media/costa_rica_engineering_05.JPG": "/static/media/costa_rica_engineering_05.2fb39b8b42648031779b.JPG",
     "static/media/uav_06.jpg": "/static/media/uav_06.53e597b76b1aa46ef81c.jpg",
@@ -87,7 +87,7 @@
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.d437243f.css",
-    "static/js/main.dcf2be65.js"
+    "static/css/main.499f168e.css",
+    "static/js/main.9fb3fbd7.js"
   ]
 }
