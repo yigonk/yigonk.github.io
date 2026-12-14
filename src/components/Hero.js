@@ -50,7 +50,7 @@ const Hero = ({ onSelectPillar }) => {
 
   const hashtags = [
     {
-      label: "My building projects",
+      label: "View my building projects",
       href: "#projects",
       pillar: "buildings",
     },

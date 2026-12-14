@@ -62,7 +62,20 @@ const ProjectModal = ({ item, onClose }) => {
             onClose();
           }}
         >
-          ×
+          <svg
+            viewBox="0 0 20 20"
+            width="14"
+            height="14"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 5L15 15M15 5L5 15"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
 
         {/* scrollable content */}
