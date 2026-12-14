@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-label="Sanitized BIM load calculation integration architecture connecting Revit, Python/Dynamo tool, TRACE, and IES VE">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#132238" />
+      <stop offset="55%" stop-color="#1b3352" />
+      <stop offset="100%" stop-color="#1e4459" />
+    </linearGradient>
+    <pattern id="minorGrid2" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#85ced1" stroke-opacity="0.08" stroke-width="1" />
+    </pattern>
+    <pattern id="majorGrid2" width="150" height="150" patternUnits="userSpaceOnUse">
+      <rect width="150" height="150" fill="url(#minorGrid2)" />
+      <path d="M 150 0 L 0 0 0 150" fill="none" stroke="#85ced1" stroke-opacity="0.16" stroke-width="1.2" />
+    </pattern>
+  </defs>
+
+  <!-- Background & drafting grid -->
+  <rect width="900" height="900" fill="url(#bgGrad2)" />
+  <rect width="900" height="900" fill="url(#majorGrid2)" />
+
+  <!-- Outer blueprint frame & corner registration ticks -->
+  <rect x="30" y="30" width="840" height="840" fill="none" stroke="#c4dffc" stroke-opacity="0.28" stroke-width="1.2" />
+  <g stroke="#85ced1" stroke-opacity="0.7" stroke-width="1.5" fill="none">
+    <path d="M 30 50 L 30 30 L 50 30" />
+    <path d="M 850 30 L 870 30 L 870 50" />
+    <path d="M 30 850 L 30 870 L 50 870" />
+    <path d="M 850 870 L 870 870 L 870 850" />
+  </g>
+
+  <!-- Top dimension header -->
+  <g stroke="#85ced1" fill="#85ced1" opacity="0.65">
+    <line x1="72" y1="84" x2="72" y2="104" stroke-width="1.2" />
+    <line x1="828" y1="84" x2="828" y2="104" stroke-width="1.2" />
+    <line x1="72" y1="94" x2="235" y2="94" stroke-width="1.1" />
+    <line x1="665" y1="94" x2="828" y2="94" stroke-width="1.1" />
+    <polygon points="73,94 90,90 90,98" />
+    <polygon points="827,94 810,90 810,98" />
+  </g>
+  <text x="450" y="99" text-anchor="middle" fill="#dceeff" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" letter-spacing="2">
+    BIM LOAD &amp; QA/QC ECOSYSTEM
+  </text>
+
+  <!-- Highlighted center column: Automated BIM Core -->
+  <rect x="314" y="142" width="272" height="632" rx="14" fill="#688fe5" fill-opacity="0.08" stroke="#85ced1" stroke-opacity="0.85" stroke-width="1.8" stroke-dasharray="7 5" />
+  <rect x="358" y="128" width="184" height="26" rx="5" fill="#0e1b2d" stroke="#85ced1" stroke-opacity="0.7" stroke-width="1" />
+  <text x="450" y="145" text-anchor="middle" fill="#85ced1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.4">
+    AUTOMATED BIM CORE
+  </text>
+
+  <!-- CENTER TOP: Revit Model -->
+  <g transform="translate(342, 184)">
+    <rect width="216" height="114" rx="10" fill="#0e1b2d" fill-opacity="0.88" stroke="#c4dffc" stroke-opacity="0.75" stroke-width="1.5" />
+    <rect width="216" height="28" rx="10" fill="#688fe5" fill-opacity="0.25" />
+    <text x="108" y="18" text-anchor="middle" fill="#c4dffc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2">SINGLE SOURCE</text>
+    <text x="108" y="62" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="21" font-weight="700">Revit Model</text>
+    <text x="108" y="88" text-anchor="middle" fill="#b7cae6" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">Spaces · Schedules · Plans</text>
+  </g>
+
+  <!-- CENTER MID: Automated Load Calc Tool -->
+  <g transform="translate(342, 396)">
+    <rect width="216" height="118" rx="10" fill="#0e1b2d" fill-opacity="0.92" stroke="#85ced1" stroke-opacity="0.95" stroke-width="1.8" />
+    <rect width="216" height="28" rx="10" fill="#85ced1" fill-opacity="0.24" />
+    <text x="108" y="18" text-anchor="middle" fill="#85ced1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2">PYTHON + DYNAMO</text>
+    <text x="108" y="60" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="700">Automated Load</text>
+    <text x="108" y="84" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="700">&amp; Vent Calc Tool</text>
+  </g>
+
+  <!-- CENTER BOTTOM: QA/QC Check -->
+  <g transform="translate(342, 622)">
+    <rect width="216" height="114" rx="10" fill="#0e1b2d" fill-opacity="0.88" stroke="#85ced1" stroke-opacity="0.8" stroke-width="1.5" />
+    <rect width="216" height="28" rx="10" fill="#85ced1" fill-opacity="0.2" />
+    <text x="108" y="18" text-anchor="middle" fill="#85ced1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2">VERIFICATION</text>
+    <text x="108" y="62" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">QA / QC Check</text>
+    <text x="108" y="88" text-anchor="middle" fill="#b7cae6" font-family="system-ui, -apple-system, sans-serif" font-size="12.5">Cross-Model Sanity Check</text>
+  </g>
+
+  <!-- LEFT BRANCH: gbXML -> TRACE / Block Load -->
+  <g transform="translate(68, 412)">
+    <rect width="192" height="86" rx="10" fill="#0e1b2d" fill-opacity="0.82" stroke="#8caff9" stroke-opacity="0.6" stroke-width="1.3" />
+    <text x="96" y="40" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">gbXML</text>
+    <text x="96" y="64" text-anchor="middle" fill="#b7cae6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Geometry Export</text>
+  </g>
+
+  <g transform="translate(68, 622)">
+    <rect width="192" height="114" rx="10" fill="#0e1b2d" fill-opacity="0.82" stroke="#8caff9" stroke-opacity="0.65" stroke-width="1.4" />
+    <rect width="192" height="26" rx="10" fill="#688fe5" fill-opacity="0.18" />
+    <text x="96" y="17" text-anchor="middle" fill="#c4dffc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.1">BLOCK LOADS</text>
+    <text x="96" y="60" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">TRACE / Block</text>
+    <text x="96" y="84" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">Load Calculator</text>
+  </g>
+
+  <!-- RIGHT BRANCH: Pollination -> .gem -> IES VE -->
+  <g transform="translate(640, 198)">
+    <rect width="192" height="86" rx="10" fill="#0e1b2d" fill-opacity="0.82" stroke="#8caff9" stroke-opacity="0.6" stroke-width="1.3" />
+    <text x="96" y="40" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">Pollination</text>
+    <text x="96" y="64" text-anchor="middle" fill="#b7cae6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Analytical Bridge</text>
+  </g>
+
+  <g transform="translate(640, 412)">
+    <rect width="192" height="86" rx="10" fill="#0e1b2d" fill-opacity="0.82" stroke="#8caff9" stroke-opacity="0.6" stroke-width="1.3" />
+    <text x="96" y="40" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">.gem</text>
+    <text x="96" y="64" text-anchor="middle" fill="#b7cae6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">Thermal Model File</text>
+  </g>
+
+  <g transform="translate(640, 622)">
+    <rect width="192" height="114" rx="10" fill="#0e1b2d" fill-opacity="0.82" stroke="#8caff9" stroke-opacity="0.65" stroke-width="1.4" />
+    <rect width="192" height="26" rx="10" fill="#688fe5" fill-opacity="0.18" />
+    <text x="96" y="17" text-anchor="middle" fill="#c4dffc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.1">SIMULATION</text>
+    <text x="96" y="60" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">IES VE</text>
+    <text x="96" y="84" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700">Simulation</text>
+  </g>
+
+  <!-- ARROWS (ASME 3:1) -->
+  <g stroke="#85ced1" fill="#85ced1" stroke-width="1.5">
+    <!-- Revit <-> Load Calc Tool -->
+    <line x1="450" y1="312" x2="450" y2="382" />
+    <polygon points="450,300 445,314 455,314" />
+    <polygon points="450,394 445,380 455,380" />
+
+    <!-- Load Calc Tool <-> QA/QC -->
+    <line x1="450" y1="528" x2="450" y2="608" />
+    <polygon points="450,516 445,530 455,530" />
+    <polygon points="450,620 445,606 455,606" />
+
+    <!-- Revit -> gbXML -->
+    <path d="M 342 241 L 164 241 L 164 398" fill="none" />
+    <polygon points="164,410 159,396 169,396" />
+
+    <!-- gbXML -> TRACE -->
+    <line x1="164" y1="498" x2="164" y2="608" />
+    <polygon points="164,620 159,606 169,606" />
+
+    <!-- TRACE <-> QA/QC -->
+    <line x1="274" y1="679" x2="328" y2="679" />
+    <polygon points="262,679 276,674 276,684" />
+    <polygon points="340,679 326,674 326,684" />
+
+    <!-- Revit <-> Pollination -->
+    <line x1="572" y1="241" x2="626" y2="241" />
+    <polygon points="560,241 574,236 574,246" />
+    <polygon points="638,241 624,236 624,246" />
+
+    <!-- Pollination -> .gem -->
+    <line x1="736" y1="284" x2="736" y2="398" />
+    <polygon points="736,410 731,396 741,396" />
+
+    <!-- .gem -> IES VE -->
+    <line x1="736" y1="498" x2="736" y2="608" />
+    <polygon points="736,620 731,606 741,606" />
+
+    <!-- QA/QC <-> IES VE -->
+    <line x1="572" y1="679" x2="626" y2="679" />
+    <polygon points="560,679 574,674 574,684" />
+    <polygon points="638,679 624,674 624,684" />
+  </g>
+
+  <!-- Bottom technical footer -->
+  <text x="72" y="832" fill="#c4dffc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.2" opacity="0.68">
+    BIM-CENTRIC LOAD &amp; VENTILATION WORKFLOW
+  </text>
+  <text x="828" y="832" text-anchor="end" fill="#85ced1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" letter-spacing="1.2" opacity="0.78">
+    REVIT · TRACE · IES VE
+  </text>
+</svg>
