@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SectionHeading, BlueprintArrow } from "../components/BlueprintArrow";
 
 // Assembled only at runtime on user interaction to deter automated scrapers
@@ -10,6 +10,15 @@ const getContactEmail = () =>
 
 const Contact = () => {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -29,7 +38,10 @@ const Contact = () => {
       try {
         await navigator.clipboard.writeText(address);
         setCopied(true);
-        window.setTimeout(() => setCopied(false), 2600);
+        if (copyTimerRef.current) {
+          window.clearTimeout(copyTimerRef.current);
+        }
+        copyTimerRef.current = window.setTimeout(() => setCopied(false), 2600);
         return;
       } catch {
         // Fallback to mail client if clipboard is blocked
@@ -86,8 +98,26 @@ const Contact = () => {
                     d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 2-8 7L4 6h16Z"
                   />
                 </svg>
-                <span>{copied ? "Email copied to clipboard" : "Copy email address"}</span>
-                <BlueprintArrow />
+                <span className="contact__copyLabel">
+                  <span
+                    className={`contact__copyText${copied ? " is-hidden" : ""}`}
+                    aria-hidden={copied}
+                  >
+                    <span>Copy email address</span>
+                    <BlueprintArrow />
+                  </span>
+                  <span
+                    className={`contact__copyText contact__copyStatus${copied ? "" : " is-hidden"}`}
+                    aria-live="polite"
+                  >
+                    {copied && (
+                      <>
+                        <span>Email copied!</span>
+                        <BlueprintArrow />
+                      </>
+                    )}
+                  </span>
+                </span>
               </button>
             </li>
           </ul>

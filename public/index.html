@@ -20,28 +20,42 @@
     />
 
     <!-- Favicon & PWA -->
+    <link rel="canonical" href="https://yigonk.github.io/" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico?v=2" />
     <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo192.png?v=2" />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png?v=2" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
     <!-- Open Graph (social sharing) -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Yigon Kim | Engineering Portfolio" />
+    <meta property="og:url" content="https://yigonk.github.io/" />
+    <meta property="og:title" content="Yigon Kim — Engineering Portfolio" />
     <meta
       property="og:description"
       content="Mechanical Engineer-In-Training (EIT) designing practical systems across buildings, aerospace, product design, and entrepreneurship."
     />
+    <meta property="og:image" content="https://yigonk.github.io/logo512.png" />
+    <meta property="og:image:alt" content="Yigon Kim Engineering Portfolio logo" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Yigon Kim | Engineering Portfolio" />
+    <meta name="twitter:title" content="Yigon Kim — Engineering Portfolio" />
     <meta
       name="twitter:description"
       content="Mechanical Engineer-In-Training (EIT) designing practical systems across buildings, aerospace, product design, and entrepreneurship."
     />
+    <meta name="twitter:image" content="https://yigonk.github.io/logo512.png" />
 
     <title>Yigon Kim — Engineering Portfolio</title>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var p = params.get("p");
+        if (p && p.charAt(0) === "/" && p.charAt(1) !== "/") {
+          window.history.replaceState(null, "", p + window.location.hash);
+        }
+      })();
+    </script>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

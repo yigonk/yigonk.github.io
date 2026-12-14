@@ -6,11 +6,11 @@
   --surface-soft: rgba(255, 255, 255, 0.94);
   --surface-glass: rgba(255, 255, 255, 0.74);
   --tag-bg: #f3f7fc;
-  --primary: #dceeff;
   --accent: #688fe5;
+  --accent-text: #345ec4;
+  --accent-btn: #345ec4;
   --accent-ink: #ffffff;
   --accent-rgb: 104, 143, 229;
-  --accent-highlight: #688fe5;
   --accent-soft: rgba(104, 143, 229, 0.14);
   --ink: #0f172a;
   --ink-rgb: 15, 23, 42;
@@ -23,7 +23,6 @@
   --hero-grad-mid: #c4dffc;
   --hero-grad-to: #ffffff;
   --max: 1200px;
-  --radius: 16px;
   --shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
   --navH: 50px;
 
@@ -48,29 +47,29 @@
 }
 
 :root[data-theme="summer"] {
-  /* Summer theme: Sandy Shore (#E8D6B5) + Tidal Breeze (#59BFC5) */
-  --bg: #f6eedf;
-  --surface: #fdfaf3;
-  --surface-soft: rgba(253, 250, 243, 0.95);
-  --surface-glass: rgba(246, 238, 223, 0.82);
-  --tag-bg: #e8d6b5;
-  --primary: #e8d6b5;
-  --accent: #59bfc5;
-  --accent-ink: #103c40;
-  --accent-rgb: 89, 191, 197;
-  --accent-highlight: #59bfc5;
-  --accent-soft: rgba(89, 191, 197, 0.25);
-  --ink: #163b3f;
-  --ink-rgb: 22, 59, 63;
-  --muted: #4b6d70;
-  --border: rgba(22, 59, 63, 0.12);
-  --border-strong: rgba(22, 59, 63, 0.2);
-  --card-fallback-start: #e8d6b5;
-  --card-fallback-end: #59bfc5;
-  --hero-grad-from: #59bfc5;
-  --hero-grad-mid: #a9e0e3;
-  --hero-grad-to: #fdfaf3;
-  --shadow: 0 10px 26px rgba(45, 36, 22, 0.08);
+  /* Summer theme: Soft Warm Sand (#F6F2EA) + Pantone 2027 Aqua Splash (#85CED1) */
+  --bg: #f6f2ea;
+  --surface: #fdfcf9;
+  --surface-soft: rgba(253, 252, 249, 0.96);
+  --surface-glass: rgba(246, 242, 234, 0.84);
+  --tag-bg: #eee6d8;
+  --accent: #85ced1;
+  --accent-text: #2e9aa0;
+  --accent-btn: #85ced1;
+  --accent-ink: #194952;
+  --accent-rgb: 133, 206, 209;
+  --accent-soft: rgba(133, 206, 209, 0.3);
+  --ink: #264854;
+  --ink-rgb: 38, 72, 84;
+  --muted: #5f7f8a;
+  --border: rgba(38, 72, 84, 0.1);
+  --border-strong: rgba(38, 72, 84, 0.18);
+  --card-fallback-start: #eee6d8;
+  --card-fallback-end: #85ced1;
+  --hero-grad-from: #85ced1;
+  --hero-grad-mid: #c8ebec;
+  --hero-grad-to: #fdfcf9;
+  --shadow: 0 10px 26px rgba(45, 36, 22, 0.07);
 }
 
 *,
@@ -153,17 +152,4 @@ body.body--dark a {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
-}
-
-body.body--dark
-  .section
-  :is(
-    h2,
-    .section__title,
-    .about__title,
-    .projects__title,
-    .experience__title,
-    .contact__title
-  ) {
-  color: var(--ink);
 }

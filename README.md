@@ -1,71 +1,56 @@
-# Getting Started with Create React App
+# Yigon Kim — Engineering Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal engineering portfolio and photography gallery hosted at [yigonk.github.io](https://yigonk.github.io/).
 
-## Available Scripts
+## Local Development
 
-In the project directory, you can run:
+```bash
+npm start                     # Run dev server at http://localhost:3000/
+npm test -- --watchAll=false  # Run unit tests
+npm run build                 # Create production build (sourcemaps disabled)
+```
 
-### `npm start`
+### Previewing Seasonal Themes Locally
+The site switches automatically by calendar month (`src/config/seasonTheme.js`):
+- **May – September:** Summer (Soft Sand `#F6F2EA` + Aqua Splash `#85CED1`)
+- **October – April:** Winter (Crisp Icy Blue `#F7FBFF` + `#688FE5`)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+In local dev, append `?theme=summer` or `?theme=winter` to `http://localhost:3000/` to preview either theme without changing your system clock. To pin a theme year-round, change `SEASON_MODE` in `src/config/seasonTheme.js`.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Where to Edit Content
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+| Section | File | Notes |
+| --- | --- | --- |
+| **Hero & Bio** | `src/components/Hero.js`, `src/views/About.js` | Hero title/CTA and 2-paragraph About Me copy |
+| **Technical Toolkit & Filters** | `src/data/skills.js` | 3-row blueprint toolkit and project domain filter tabs |
+| **Projects (11 entries)** | `src/data/projects.js` | Structured 3-part case studies (`Context & Initiative`, `Technical Approach`, `Outcome & Takeaway`) + images in `src/assets/images/projects/` |
+| **Experience (4 entries)** | `src/data/experience.js` | Chapter Vignettes (`theme` + 2-paragraph `story`) |
+| **Contact** | `src/views/Contact.js` | Runtime-assembled email copy button (`mailto:` fallback) + LinkedIn link |
+| **Gallery (`/photo`)** | `src/data/gallery.json`, `public/gallery/` | Synced via `npm run sync:gallery` (strips EXIF & Unix timestamps) |
+| **Theme Tokens & Styles** | `src/styles/theme.css`, `sections.css`, `nav.css`, `photo.css` | Winter/Summer CSS variables and section layouts |
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Syncing Gallery Photos (macOS)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm run sync:gallery -- /path/to/export-or-folder
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Runs `scripts/sync_instagram.py` (uses macOS `sips` to resize to `<= 1600px`, strips EXIF/GPS metadata, keeps first caption line, and omits Unix timestamps from `src/data/gallery.json`).
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Branching & Deployment
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **`Codex-Optimization`**: Working/staging branch for edits and reviews.
+- **`main`**: Production source branch.
+- **`gh-pages`**: Live built site published via:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run deploy
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-# YOURREPO
+`npm run deploy` automatically runs `npm run build` (`predeploy`, including `public/404.html` SPA redirect for `/photo` and `public/robots.txt`) and pushes `build/` to `origin/gh-pages`.

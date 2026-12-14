@@ -16,8 +16,9 @@ const legacyNavType = window.performance?.navigation?.type;
 const isReload = navType === "reload" || legacyNavType === 1;
 
 if (isReload && window.location.hash) {
-  const target = `${window.location.origin}${window.location.pathname}${window.location.search}`;
-  window.location.replace(target);
+  const target = `${window.location.pathname}${window.location.search}`;
+  window.history.replaceState(null, "", target);
+  window.scrollTo(0, 0);
 }
 
 const rootEl = document.getElementById("root");

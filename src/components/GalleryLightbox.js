@@ -4,6 +4,9 @@ import { createPortal } from "react-dom";
 const GalleryLightbox = ({ items, activeIndex, onChangeIndex, onClose }) => {
   const [slideIndex, setSlideIndex] = useState(0);
   const touchRef = useRef({ startX: 0, startY: 0, active: false });
+  const pendingSlideRef = useRef(null);
+  const closeBtnRef = useRef(null);
+  const prevFocusRef = useRef(null);
 
   const item =
     activeIndex !== null && activeIndex >= 0 && activeIndex < items.length
@@ -11,6 +14,11 @@ const GalleryLightbox = ({ items, activeIndex, onChangeIndex, onClose }) => {
       : null;
 
   useEffect(() => {
+    if (pendingSlideRef.current !== null) {
+      setSlideIndex(pendingSlideRef.current);
+      pendingSlideRef.current = null;
+      return;
+    }
     setSlideIndex(0);
   }, [activeIndex]);
 
@@ -22,8 +30,8 @@ const GalleryLightbox = ({ items, activeIndex, onChangeIndex, onClose }) => {
     }
     const prevIdx = (activeIndex - 1 + items.length) % items.length;
     const prevItem = items[prevIdx];
+    pendingSlideRef.current = Math.max(0, (prevItem?.images?.length || 1) - 1);
     onChangeIndex(prevIdx);
-    setSlideIndex(Math.max(0, (prevItem?.images?.length || 1) - 1));
   }, [item, slideIndex, activeIndex, items, onChangeIndex]);
 
   const goNext = useCallback(() => {
@@ -33,9 +41,23 @@ const GalleryLightbox = ({ items, activeIndex, onChangeIndex, onClose }) => {
       return;
     }
     const nextIdx = (activeIndex + 1) % items.length;
+    pendingSlideRef.current = 0;
     onChangeIndex(nextIdx);
-    setSlideIndex(0);
   }, [item, slideIndex, activeIndex, items, onChangeIndex]);
+
+  const isOpen = Boolean(item);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    prevFocusRef.current = document.activeElement;
+    closeBtnRef.current?.focus();
+
+    return () => {
+      if (prevFocusRef.current && typeof prevFocusRef.current.focus === "function") {
+        prevFocusRef.current.focus();
+      }
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!item) return undefined;
@@ -46,8 +68,10 @@ const GalleryLightbox = ({ items, activeIndex, onChangeIndex, onClose }) => {
       if (e.key === "Escape") {
         onClose();
       } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
         goPrev();
       } else if (e.key === "ArrowRight") {
+        e.preventDefault();
         goNext();
       }
     };
@@ -99,6 +123,7 @@ const GalleryLightbox = ({ items, activeIndex, onChangeIndex, onClose }) => {
       onTouchEnd={onTouchEnd}
     >
       <button
+        ref={closeBtnRef}
         type="button"
         className="glightbox__close"
         aria-label="Close photo"

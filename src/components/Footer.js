@@ -2,7 +2,7 @@ import React from "react";
 import { useLocation } from "react-router-dom";
 
 const Footer = ({ forceDark = false }) => {
-  const year = new Date().getFullYear();
+  const year = Math.max(2027, new Date().getFullYear());
   const { pathname } = useLocation();
   const isPhoto = forceDark || pathname.startsWith("/photo");
 

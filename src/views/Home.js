@@ -10,7 +10,7 @@ const Home = () => {
 
   return (
     <div className="page home">
-      <Hero />
+      <Hero onSelectPillar={setSelectedPillar} />
       <About />
       <Projects
         activePillar={selectedPillar}
