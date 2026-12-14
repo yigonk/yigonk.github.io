@@ -2,14 +2,19 @@ import React, { useEffect, useRef } from "react";
 import heroImg from "../assets/images/hero.jpg";
 import { BlueprintArrow } from "./BlueprintArrow";
 
-const Hero = () => {
+const Hero = ({ onSelectPillar }) => {
   const ref = useRef(null);
 
   /* parallax background (photo moves, text stays) */
   useEffect(() => {
     const el = ref.current;
     if (!el) {
-      return;
+      return undefined;
+    }
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) {
+      el.style.setProperty("--pY", "0px");
+      el.style.setProperty("--textY", "0px");
+      return undefined;
     }
     const factor =
       parseFloat(getComputedStyle(el).getPropertyValue("--pFactor")) || 0.22;
@@ -24,8 +29,11 @@ const Hero = () => {
         const vh = window.innerHeight;
         const maxScroll = Math.max(r.height - vh, 0);
         const scrolled = Math.min(Math.max(-r.top, 0), maxScroll);
+        const pageScrollY = Math.max(window.scrollY || 0, 0);
+        const textShift = Math.min(pageScrollY * 0.08, 40);
 
         el.style.setProperty("--pY", `${scrolled * factor}px`);
+        el.style.setProperty("--textY", `${textShift.toFixed(2)}px`);
         ticking = false;
       });
     };
@@ -39,15 +47,22 @@ const Hero = () => {
   }, []);
 
   const hashtags = [
-    { label: "# Mechanical Engineer-In-Training (EIT)", href: "#projects" },
+    {
+      label: "My building projects",
+      href: "#projects",
+      pillar: "buildings",
+    },
   ];
 
-  const handleJump = (event, href) => {
-    const target = document.querySelector(href);
+  const handleJump = (event, item) => {
+    if (item.pillar && typeof onSelectPillar === "function") {
+      onSelectPillar(item.pillar);
+    }
+    const target = document.querySelector(item.href);
     if (target) {
       event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth" });
-      window.history.replaceState(null, "", href);
+      target.scrollIntoView?.({ behavior: "smooth" });
+      window.history.replaceState(null, "", item.href);
     }
   };
 
@@ -57,19 +72,11 @@ const Hero = () => {
       id="home"
       className="hero hero--parallax hero--left"
       style={{
-        "--heroTop": "140px",
-        "--heroH": "100vh",
         "--pFactor": ".22",
         "--bgBias": "60%",
-        "--heroTitle": "clamp(48px, 8vw, 88px)",
-        "--titleGap": "16px",
+        "--heroTitle": "clamp(46px, 8vw, 88px)",
         "--titleToTag": "8px",
-        // Adjust --heroPadX or --heroOffsetX to shift the text horizontally,
-        // and tweak --heroTop to move it up or down.
-        "--heroPadX": "clamp(32px, 5vw, 56px)",
-        "--heroPadTop": "120px",
-        "--heroPadBottom": "0px",
-        "--heroTextMax": "clamp(380px, 50vw, 720px)",
+        "--heroTextMax": "clamp(340px, 50vw, 720px)",
         "--heroOffsetX": "36px",
         "--heroInsetMax": "320px",
         "--heroInsetStop": "1600px",
@@ -95,17 +102,17 @@ const Hero = () => {
           <span className="line">Hello!</span>
           <span className="line">I&apos;m Yigon</span>
         </h1>
-        <ul className="hero__hashtags" aria-label="Personal descriptors">
+        <ul className="hero__hashtags" aria-label="Featured link">
           {hashtags.map((tag) => (
             <li key={tag.label} className="hero__hashtag">
               <a
                 href={tag.href}
                 className="hero__hashtagLink"
-                onClick={(event) => handleJump(event, tag.href)}
-                aria-label={`${tag.label} — Jump to Projects`}
+                onClick={(event) => handleJump(event, tag)}
+                aria-label={`${tag.label} — Jump to Buildings projects`}
               >
-                <span>{tag.label}</span>
                 <BlueprintArrow className="hero__hashtagArrow" />
+                <span>{tag.label}</span>
               </a>
             </li>
           ))}

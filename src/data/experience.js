@@ -18,9 +18,10 @@ export const EXPERIENCES = [
     org: "Stantec",
     date: "2024 – Present",
     location: "Calgary, AB",
+    theme: "Working Smart at Scale",
     story: [
-      "Drawn by a longtime appreciation for architecture and how physical spaces shape communities, I joined Stantec as a mechanical engineering intern and continued full-time as an EIT after graduation. Collaborating across diverse building projects and engineering disciplines gave me a grounded view of how complex facilities come together from concept to construction.",
-      "Working in a large multi-disciplinary practice taught me what working smart really looks like: collaborating early across teams, leveraging proven standards rather than reinventing the wheel, and building repeatable digital workflows so engineers can focus on high-value design decisions.",
+      "I’ve always loved architecture and dreamt of building my own house one day. Starting at Stantec as a 12-month intern—and continuing full-time as an EIT after graduation—brought me closer to that goal by letting me contribute to real projects. Building projects are massive, multidisciplinary efforts: a lot of thought and engineering from many people goes into making a better design, and it’s rewarding to see that work eventually serve the local community.",
+      "Working on large projects with many stakeholders gradually taught me what working smart looks like in practice. Rather than reinventing the wheel, it’s about making good use of available resources and recognizing that codes and standards exist for a reason. Working smart isn’t about doing everything myself—it’s about amplifying my strengths with the people and resources around me.",
     ],
   },
 
@@ -31,9 +32,10 @@ export const EXPERIENCES = [
     org: "AKCSE",
     date: "2023 – 2025",
     location: "Calgary, AB",
+    theme: "Leading Beyond Technical Skill",
     story: [
-      "Seeing the potential to connect Korean-Canadian science and engineering students at U of C with broader mentorship, I stepped up as Vice-President to strengthen the chapter. I introduced clearer structure, communication workflows, and role ownership matched to each member’s strengths—helping secure local community sponsorships and long-term chapter sustainability.",
-      "Leading a volunteer team also challenged an early assumption of mine: that shared goals and strong output automatically create alignment. Navigating diverse priorities, communication styles, and bandwidth taught me that lasting leadership requires empathy, clear expectations, and shared ownership—not execution alone.",
+      "Through my connection to the Korean-Canadian community and U of C’s engineering student body, I saw potential in our AKCSE chapter and stepped up as Vice-President to help support it. I worked on bringing clearer structure, simple communication habits, and roles that fit each person’s strengths. Seeing how steady effort and genuine interest can spread across a team was rewarding, and together we were able to earn local community sponsorship.",
+      "Leading a volunteer group also showed me something I hadn’t realized before: shared goals and good work don’t automatically keep everyone aligned. People naturally bring different priorities, communication styles, and time commitments. Taking the time to listen, set clear expectations, and lead with empathy—not just focus on results—became one of the lessons I’m most grateful to have learned.",
     ],
   },
 
@@ -44,9 +46,10 @@ export const EXPERIENCES = [
     org: "MEDAL",
     date: "2023 – 2024",
     location: "Calgary, AB",
+    theme: "You Never Know Until You Try",
     story: [
-      "My research term at MEDAL was my first step into a professional engineering environment, where senior researchers trusted me with real autonomy over early-stage experimental systems. Early on, I caught myself defaulting to a student mindset—looking for reassurance before acting rather than fully trusting my own engineering judgment.",
-      "Recognizing that habit became a turning point: I started bringing hypotheses forward proactively, testing ideas early, and taking ownership of system-level decisions. That shift—combined with rapid learning—enabled me to contribute to multiple intellectual property formulations and anchored a mentor mindset I still live by: “you never know until you try.”",
+      "My research term at MEDAL was my first step into a professional engineering environment, working alongside professors and senior researchers who gave me real room to explore early-stage experimental work. Early on, I tended to play it safe and wait for direction—relying a bit too much on my mentors’ opinions before trusting my own judgment.",
+      "Over time, I realized I couldn’t wait for opportunities to be handed to me—I had to go find them myself. I started bringing my own ideas forward, asking more questions, and taking ownership of day-to-day decisions. Along the way, I discovered that learning quickly and keeping a positive attitude were real strengths of mine, which opened the door to more exciting opportunities. One simple piece of advice from a mentor still stays with me: “you never know until you try.”",
     ],
   },
 
@@ -57,9 +60,10 @@ export const EXPERIENCES = [
     org: "Schulich UAV",
     date: "2022 – 2023",
     location: "Calgary, AB",
+    theme: "Where the Spark Started",
     story: [
-      "A childhood dream of building my own aircraft led me to Schulich UAV, a competitive student team designing and fabricating carbon-fiber unmanned aerial vehicles. Turning CAD concepts into physical composite airframes—and watching them get tested in the field—was what truly sparked my passion for hands-on engineering.",
-      "Surrounded by driven peers tackling complex systems together, I quickly saw both how inspiring strong engineering culture can be and where my own technical fundamentals needed to grow—giving me a clear vision of the kind of engineer I wanted to become.",
+      "When I chose mechanical engineering, it was because I dreamt of building my own airplane. That curiosity led me to join Schulich UAV, a student team designing and fabricating carbon-fiber unmanned aerial vehicles. Watching designs move off the screen and become physical hardware was my first real taste of hands-on engineering, and I genuinely enjoyed every part of the process.",
+      "Working alongside peers who cared deeply about what they were building showed me how much I still had to learn. Their energy kept me motivated to keep improving and gradually gave me a clearer picture of the kind of engineer I wanted to become.",
     ],
   },
 ];

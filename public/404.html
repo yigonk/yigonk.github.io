@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <title>Yigon Kim — Engineering Portfolio</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var redirect =
+          l.protocol +
+          "//" +
+          l.hostname +
+          (l.port ? ":" + l.port : "") +
+          "/?p=" +
+          encodeURIComponent(l.pathname + l.search) +
+          l.hash;
+        l.replace(redirect);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

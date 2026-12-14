@@ -1,13 +1,19 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { BlueprintArrow } from "./BlueprintArrow";
 
 const ProjectModal = ({ item, onClose }) => {
+  const closeBtnRef = useRef(null);
+  const prevFocusRef = useRef(null);
+
   // keep hooks unconditional; guard logic inside
   useEffect(() => {
     if (!item) {
-      return;
+      return undefined;
     }
+    prevFocusRef.current = document.activeElement;
+    closeBtnRef.current?.focus();
+
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e) => {
@@ -19,6 +25,9 @@ const ProjectModal = ({ item, onClose }) => {
     return () => {
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", onKey);
+      if (prevFocusRef.current && typeof prevFocusRef.current.focus === "function") {
+        prevFocusRef.current.focus();
+      }
     };
   }, [item, onClose]);
 
@@ -45,6 +54,7 @@ const ProjectModal = ({ item, onClose }) => {
         }}
       >
         <button
+          ref={closeBtnRef}
           className="modal__close"
           type="button"
           aria-label="Close"

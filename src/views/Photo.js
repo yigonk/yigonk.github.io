@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import GalleryLightbox from "../components/GalleryLightbox";
 import { GALLERY_ITEMS } from "../data/gallery";
 
@@ -30,6 +30,55 @@ const CarouselBadge = () => (
   </span>
 );
 
+const PhotoTile = ({ item, idx, ready, onOpen }) => {
+  const imgRef = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [item.cover]);
+
+  const label =
+    [item.caption, item.location].filter(Boolean).join(" — ") ||
+    `Photo ${idx + 1}`;
+  const staggerMs = Math.min(idx, 8) * 65;
+
+  return (
+    <button
+      type="button"
+      className={`photo-tile${ready && loaded ? " is-loaded" : ""}`}
+      style={{ "--tileDelay": `${staggerMs}ms` }}
+      aria-label={label}
+      onClick={() => onOpen(idx)}
+    >
+      <img
+        ref={imgRef}
+        className="photo-tile__img"
+        src={item.cover}
+        alt={item.caption || item.location || ""}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
+      />
+
+      {item.images.length > 1 && <CarouselBadge />}
+
+      <div className="photo-tile__overlay" aria-hidden="true">
+        {item.caption && (
+          <span className="photo-tile__caption">{item.caption}</span>
+        )}
+        {item.location && (
+          <span className="photo-tile__location">{item.location}</span>
+        )}
+      </div>
+    </button>
+  );
+};
+
 const Photo = () => {
   const [ready, setReady] = useState(false);
   const [activeIndex, setActiveIndex] = useState(null);
@@ -38,8 +87,15 @@ const Photo = () => {
   );
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setReady(true));
-    return () => window.cancelAnimationFrame(frame);
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => setReady(true));
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
+    };
   }, []);
 
   useEffect(() => {
@@ -68,43 +124,15 @@ const Photo = () => {
         >
           {columns.map((col, colIdx) => (
             <div key={colIdx} className="photo__col">
-              {col.map(({ item, idx }) => {
-                const label =
-                  [item.caption, item.location].filter(Boolean).join(" — ") ||
-                  `Photo ${idx + 1}`;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="photo-tile"
-                    aria-label={label}
-                    onClick={() => setActiveIndex(idx)}
-                  >
-                    <img
-                      className="photo-tile__img"
-                      src={item.cover}
-                      alt={item.caption || item.location || ""}
-                      loading="lazy"
-                      decoding="async"
-                    />
-
-                    {item.images.length > 1 && <CarouselBadge />}
-
-                    <div className="photo-tile__overlay" aria-hidden="true">
-                      {item.caption && (
-                        <span className="photo-tile__caption">
-                          {item.caption}
-                        </span>
-                      )}
-                      {item.location && (
-                        <span className="photo-tile__location">
-                          {item.location}
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
+              {col.map(({ item, idx }) => (
+                <PhotoTile
+                  key={item.id}
+                  item={item}
+                  idx={idx}
+                  ready={ready}
+                  onOpen={setActiveIndex}
+                />
+              ))}
             </div>
           ))}
         </div>

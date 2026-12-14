@@ -1,9 +1,13 @@
-import React, { useMemo, useRef, useState } from "react";
-import { SectionHeading } from "../components/BlueprintArrow";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { SectionHeading, BlueprintTick } from "../components/BlueprintArrow";
 import { EXPERIENCES, EXPERIENCE_LOGOS } from "../data/experience";
 
 const Experience = () => {
   const [selIndex, setSelIndex] = useState(0);
+  const [slideDir, setSlideDir] = useState(0);
+  const [ringRect, setRingRect] = useState(null);
+  const listWrapRef = useRef(null);
+  const dotRefs = useRef([]);
   const touchState = useRef({
     startX: 0,
     startY: 0,
@@ -14,15 +18,61 @@ const Experience = () => {
 
   const sel = useMemo(() => EXPERIENCES[selIndex], [selIndex]);
 
-  const showIndex = (nextIndex) => {
+  useLayoutEffect(() => {
+    const updateRing = () => {
+      const wrap = listWrapRef.current;
+      const dot = dotRefs.current[selIndex];
+      if (!wrap || !dot) return;
+      if (dot.offsetWidth <= 0 || dot.offsetHeight <= 0) return;
+
+      // Measure layout offsets relative to listWrap (immune to :hover translateY transforms)
+      let x = 0;
+      let y = 0;
+      let curr = dot;
+      while (curr && curr !== wrap) {
+        x += curr.offsetLeft;
+        y += curr.offsetTop;
+        curr = curr.offsetParent;
+      }
+
+      setRingRect({
+        x,
+        y,
+        width: dot.offsetWidth,
+        height: dot.offsetHeight,
+      });
+    };
+
+    updateRing();
+    window.addEventListener("resize", updateRing);
+    let ro;
+    if (typeof ResizeObserver !== "undefined" && listWrapRef.current) {
+      ro = new ResizeObserver(updateRing);
+      ro.observe(listWrapRef.current);
+    }
+    return () => {
+      window.removeEventListener("resize", updateRing);
+      if (ro) ro.disconnect();
+    };
+  }, [selIndex]);
+
+  const showIndex = (nextIndex, explicitDir) => {
     const count = EXPERIENCES.length;
     if (!count) return;
     const normalized = (nextIndex + count) % count;
+    if (normalized === selIndex) return;
+    const dir =
+      typeof explicitDir === "number"
+        ? explicitDir
+        : normalized > selIndex
+          ? 1
+          : -1;
+    setSlideDir(dir);
     setSelIndex(normalized);
   };
 
-  const showPrev = () => showIndex(selIndex - 1);
-  const showNext = () => showIndex(selIndex + 1);
+  const showPrev = () => showIndex(selIndex - 1, -1);
+  const showNext = () => showIndex(selIndex + 1, 1);
 
   const onTouchStart = (event) => {
     if (!event.touches || event.touches.length !== 1) {
@@ -77,10 +127,10 @@ const Experience = () => {
       id="experience"
       className="section experience"
       style={{
+        "--expW": "760px",
         "--railTop": "88px",
         "--railH": "calc(100vh - 128px)",
-        "--panelMax": "62vh",
-        "--panelW": "560px",
+        "--panelW": "620px",
       }}
     >
       <SectionHeading>Experience</SectionHeading>
@@ -88,56 +138,72 @@ const Experience = () => {
       {/* centered inner container only */}
       <div className="exp__center">
         <div className="exp__wrap">
-          {/* Left rail */}
+          {/* Left rail (horizontal logo strip on mobile with sliding blue indicator) */}
           <nav className="exp__rail" aria-label="Experience timeline">
-            <ol className="exp__list">
-              {EXPERIENCES.map((it, index) => {
-                const active = sel.id === it.id;
-                return (
-                  <li key={it.id} className="exp__li">
-                    <button
-                      type="button"
-                      className={`exp__dot${active ? " is-active" : ""}`}
-                      onClick={() => {
-                        setSelIndex(index);
-                      }}
-                      aria-label={`${it.label} — ${it.date}`}
-                      title={`${it.label} • ${it.date}`}
-                      aria-current={active ? "true" : "false"}
-                    >
-                      {EXPERIENCE_LOGOS[it.id] ? (
-                        <img
-                          src={EXPERIENCE_LOGOS[it.id]}
-                          alt=""
-                          className="exp__dotImg"
-                          loading="lazy"
-                          decoding="async"
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <span className="exp__dotFallback" aria-hidden="true">
-                          {it.label.charAt(0)}
-                        </span>
-                      )}
-                      <span className="sr-only">{it.label}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
+            <div ref={listWrapRef} className="exp__listWrap">
+              {ringRect && (
+                <span
+                  className="exp__activeRing"
+                  aria-hidden="true"
+                  style={{
+                    width: `${ringRect.width}px`,
+                    height: `${ringRect.height}px`,
+                    transform: `translate3d(${ringRect.x}px, ${ringRect.y}px, 0)`,
+                  }}
+                />
+              )}
+              <ol className="exp__list">
+                {EXPERIENCES.map((it, index) => {
+                  const active = sel.id === it.id;
+                  return (
+                    <li key={it.id} className="exp__li">
+                      <button
+                        ref={(el) => {
+                          dotRefs.current[index] = el;
+                        }}
+                        type="button"
+                        className={`exp__dot${active ? " is-active" : ""}${ringRect ? " has-ring" : ""}`}
+                        onClick={() => showIndex(index)}
+                        aria-label={`${it.label} — ${it.date}`}
+                        title={`${it.label} • ${it.date}`}
+                        aria-current={active ? "true" : undefined}
+                      >
+                        {EXPERIENCE_LOGOS[it.id] ? (
+                          <img
+                            src={EXPERIENCE_LOGOS[it.id]}
+                            alt=""
+                            className="exp__dotImg"
+                            loading="lazy"
+                            decoding="async"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <span className="exp__dotFallback" aria-hidden="true">
+                            {it.label.charAt(0)}
+                          </span>
+                        )}
+                        <span className="sr-only">{it.label}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           </nav>
 
-          {/* Right panel: tall, scrollable, sticky header */}
+          {/* Right panel: full-height natural card (no inner scroll trapping), swipeable on mobile */}
           <article
             className="exp__panel"
-            role="region"
             aria-label={`${sel.title} story`}
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
             onTouchCancel={onTouchEnd}
           >
-            <div className="exp__scroll">
+            <div
+              key={sel.id}
+              className={`exp__body${slideDir > 0 ? " exp__body--next" : slideDir < 0 ? " exp__body--prev" : ""}`}
+            >
               <header className="exp__head">
                 {EXPERIENCE_LOGOS[sel.id] && (
                   <img
@@ -159,6 +225,12 @@ const Experience = () => {
               </header>
 
               <div className="exp__storywrap">
+                {sel.theme && (
+                  <p className="exp__theme">
+                    <BlueprintTick className="exp__themeTick" />
+                    <span>{sel.theme}</span>
+                  </p>
+                )}
                 {Array.isArray(sel.story) ? (
                   sel.story.map((paragraph, index) => (
                     <p key={index} className="exp__story">
@@ -171,25 +243,6 @@ const Experience = () => {
               </div>
             </div>
           </article>
-          <div
-            className="exp__slider"
-            role="group"
-            aria-label="Experience slider"
-          >
-            {EXPERIENCES.map((it, index) => {
-              const active = index === selIndex;
-              return (
-                <button
-                  key={it.id}
-                  type="button"
-                  className={`exp__slideDot${active ? " is-active" : ""}`}
-                  onClick={() => showIndex(index)}
-                  aria-label={`Show ${it.label}`}
-                  aria-pressed={active ? "true" : "false"}
-                />
-              );
-            })}
-          </div>
         </div>
       </div>
     </section>

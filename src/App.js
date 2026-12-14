@@ -12,7 +12,6 @@ import NavBar from "./components/NavBar";
 import Footer from "./components/Footer";
 import ScrollToHash from "./components/ScrollToHash";
 import Home from "./views/Home";
-import PageLoader from "./components/PageLoader";
 import { applySeasonTheme } from "./config/seasonTheme";
 
 const Photo = lazy(() => import("./views/Photo"));
@@ -25,8 +24,7 @@ const DARK_ROUTES = new Set(["/photo"]);
 const App = () => {
   const location = useLocation();
   const [displayLocation, setDisplayLocation] = useState(location);
-  const [stage, setStage] = useState("boot");
-  const [loaderState, setLoaderState] = useState("visible");
+  const [stage, setStage] = useState("idle");
   const exitingDarkRef = useRef(false);
 
   useLayoutEffect(() => {
@@ -70,30 +68,19 @@ const App = () => {
   }, [shellIsDark]);
 
   useEffect(() => {
-    if (stage !== "boot") {
-      return undefined;
+    if (location.pathname !== displayLocation.pathname) {
+      if (stage === "idle") {
+        setStage("exiting");
+      }
+      return;
     }
 
-    let rafId;
-    let timeoutId;
-
-    const finishBoot = () => {
-      setStage("entering");
-    };
-
-    rafId = window.requestAnimationFrame(() => {
-      timeoutId = window.setTimeout(finishBoot, 140);
-    });
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      if (timeoutId) window.clearTimeout(timeoutId);
-    };
-  }, [stage]);
-
-  useEffect(() => {
-    if (stage === "idle" && location.pathname !== displayLocation.pathname) {
-      setStage("exiting");
+    // Same route, updated hash/search -> sync displayLocation immediately so ScrollToHash runs
+    if (
+      location.hash !== displayLocation.hash ||
+      location.search !== displayLocation.search
+    ) {
+      setDisplayLocation(location);
     }
   }, [location, displayLocation, stage]);
 
@@ -112,38 +99,17 @@ const App = () => {
     };
   }, [stage, location]);
 
-  useEffect(() => {
-    if (displayLocation.pathname !== "/" && loaderState !== "hidden") {
-      setLoaderState("hidden");
-      return;
-    }
-
-    if (stage !== "boot" && loaderState === "visible") {
-      setLoaderState("leaving");
-    }
-  }, [stage, loaderState, displayLocation.pathname]);
-
-  useEffect(() => {
-    if (loaderState !== "leaving") return undefined;
-    const timeout = window.setTimeout(() => setLoaderState("hidden"), 160);
-    return () => window.clearTimeout(timeout);
-  }, [loaderState]);
-
   const contentStage = useMemo(() => {
-    if (stage === "boot") return "boot";
     if (stage === "entering") return "entering";
     if (stage === "exiting") return "exiting";
     return "idle";
   }, [stage]);
 
-  const showLoader =
-    displayLocation.pathname === "/" && loaderState !== "hidden";
-
   return (
     <>
       <NavBar />
       <main id="main" className="page-shell">
-        <ScrollToHash />
+        <ScrollToHash targetLocation={displayLocation} />
         <div
           className={`page-shell__content page-shell__content--${contentStage}`}
         >
@@ -156,7 +122,6 @@ const App = () => {
           </Suspense>
         </div>
       </main>
-      {showLoader && <PageLoader state={loaderState} />}
       <Footer forceDark={shellIsDark} />
     </>
   );
