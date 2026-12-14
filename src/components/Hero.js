@@ -5,7 +5,8 @@ import { BlueprintArrow } from "./BlueprintArrow";
 const Hero = ({ onSelectPillar }) => {
   const ref = useRef(null);
 
-  /* parallax background (photo moves, text stays) */
+  /* synchronized parallax: background photo and text share the same scroll range
+     so text glides monotonically downward relative to the photo with zero reversal */
   useEffect(() => {
     const el = ref.current;
     if (!el) {
@@ -16,8 +17,6 @@ const Hero = ({ onSelectPillar }) => {
       el.style.setProperty("--textY", "0px");
       return undefined;
     }
-    const factor =
-      parseFloat(getComputedStyle(el).getPropertyValue("--pFactor")) || 0.22;
     let ticking = false;
     const onScroll = () => {
       if (ticking) {
@@ -26,13 +25,16 @@ const Hero = ({ onSelectPillar }) => {
       ticking = true;
       requestAnimationFrame(() => {
         const r = el.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const maxScroll = Math.max(r.height - vh, 0);
-        const scrolled = Math.min(Math.max(-r.top, 0), maxScroll);
-        const pageScrollY = Math.max(window.scrollY || 0, 0);
-        const textShift = Math.min(pageScrollY * 0.08, 40);
+        const range = Math.max(r.height * 0.6, 1);
+        const progress = Math.min(Math.max((window.scrollY || 0) / range, 0), 1);
+        const isCompact = window.innerWidth <= 1024;
+        const bgMax = isCompact ? 18 : 24;
+        const textRelativeMax = isCompact ? 14 : 30;
 
-        el.style.setProperty("--pY", `${scrolled * factor}px`);
+        const bgShift = progress * bgMax;
+        const textShift = bgShift + progress * textRelativeMax;
+
+        el.style.setProperty("--pY", `${bgShift.toFixed(2)}px`);
         el.style.setProperty("--textY", `${textShift.toFixed(2)}px`);
         ticking = false;
       });
@@ -72,7 +74,6 @@ const Hero = ({ onSelectPillar }) => {
       id="home"
       className="hero hero--parallax hero--left"
       style={{
-        "--pFactor": ".22",
         "--bgBias": "60%",
         "--heroTitle": "clamp(46px, 8vw, 88px)",
         "--titleToTag": "8px",
