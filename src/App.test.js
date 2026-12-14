@@ -42,9 +42,9 @@ describe("Yigon Kim Portfolio", () => {
       screen.getByRole("heading", { name: /^Projects$/i }),
     ).toBeInTheDocument();
 
-    // Clicking "My building projects" in Hero activates the Buildings filter tab
+    // Clicking "View my building projects" in Hero activates the Buildings filter tab
     const heroBuildingsLink = screen.getByRole("link", {
-      name: /My building projects/i,
+      name: /View my building projects/i,
     });
     fireEvent.click(heroBuildingsLink);
 

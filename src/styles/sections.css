@@ -765,8 +765,7 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 0;
-  font-size: 20px;
-  line-height: 1;
+  line-height: 0;
   color: #ffffff;
   cursor: pointer;
   transition:
